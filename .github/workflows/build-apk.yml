@@ -1,25 +1,22 @@
-name: Build Universal Android APK (Capacitor)
+name: Build Universal Android APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  build-android-apk:
-    name: Build Debug APK (API 23 - 34)
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-        
 
       - name: Setup Java JDK 17
         uses: actions/setup-java@v4
@@ -27,32 +24,32 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      
       - name: Install NPM Dependencies
         run: npm install
 
-      - name: Add Capacitor Android Platform
+      - name: Prepare Web Directory & Capacitor Android
         run: |
+          mkdir -p www
+          if [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
+            cp index.html www/index.html
+          fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          npx cap sync android
 
-      - name: Copy www/index.html & Sync Capacitor Plugins
-        run: npx cap sync android
-
-      - name: Apply Universal Android Compatibility (minSdk 23, targetSdk 34, Manifest)
-        run: node scripts/configure-android.mjs
+      - name: Fix Android minSdkVersion to 24
+        run: |
+          find android -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i -E 's/(minSdkVersion|minSdk)[[:space:]]*=*[[:space:]]*[0-9]+/\1 = 24/g' {} +
 
       - name: Make Gradle Wrapper Executable
         run: chmod +x android/gradlew
 
       - name: Build Debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug
+        run: cd android && ./gradlew assembleDebug
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: shop-billing-manager-debug-apk
+          name: Shop-Billing-App-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
