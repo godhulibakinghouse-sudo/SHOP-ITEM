@@ -38,6 +38,16 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply Custom Logo & Splash Screen
+        run: |
+          if [ -f "assets/logo.png" ]; then
+            cp assets/logo.png assets/icon-only.png
+            cp assets/logo.png assets/splash.png
+            npm install -g @capacitor/assets
+            npx capacitor-assets generate --android
+          fi
+
+
       - name: Fix Android minSdkVersion to 24
         run: |
           find android -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i -E 's/(minSdkVersion|minSdk)[[:space:]]*=*[[:space:]]*[0-9]+/\1 = 24/g' {} +
