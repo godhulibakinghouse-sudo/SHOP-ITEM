@@ -1,0 +1,20 @@
+{
+  "name": "shop-billing-manager",
+  "version": "1.0.0",
+  "description": "Offline Shop Product Pricing, Retail/Wholesale Catalogue, and Billing/Quotation System wrapped with Capacitor for Android 5.0+.",
+  "private": true,
+  "scripts": {
+    "cap:init-android": "npx cap add android && node scripts/configure-android.mjs && npx cap sync android",
+    "cap:sync": "npx cap copy android && node scripts/configure-android.mjs && npx cap sync android",
+    "android:configure": "node scripts/configure-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.7.4",
+    "@capacitor/core": "^5.7.4",
+    "@capacitor/filesystem": "^5.2.1",
+    "@capacitor/share": "^5.0.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^5.7.4"
+  }
+}

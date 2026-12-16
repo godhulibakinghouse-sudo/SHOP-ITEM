@@ -1,0 +1,6 @@
+{
+  "name": "ShopBill",
+  "description": "100% offline retail & wholesale product pricing, catalogue, and billing/quotation system with PNG/PDF export, WhatsApp sharing, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

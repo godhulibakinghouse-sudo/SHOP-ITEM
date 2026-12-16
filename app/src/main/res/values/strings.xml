@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ShopBill</string>
+    <string name="tab_billing">Billing</string>
+    <string name="tab_products">Products</string>
+    <string name="tab_settings">Settings</string>
+    <string name="billing_title">Billing &amp; Quotation</string>
+    <string name="products_title">Product Catalogue &amp; Pricing</string>
+    <string name="settings_title">Shop Settings &amp; Backup</string>
+    <string name="price_mode_retail">Retail Price</string>
+    <string name="price_mode_wholesale">Wholesale Price</string>
+    <string name="search_product_hint">Type product name or code...</string>
+    <string name="customer_name_label">Customer Name</string>
+    <string name="customer_whatsapp_label">Customer WhatsApp (+91)</string>
+    <string name="discount_label">Discount</string>
+    <string name="discount_flat">₹ Flat</string>
+    <string name="discount_percent">% Pct</string>
+    <string name="subtotal_label">Subtotal</string>
+    <string name="discount_amount_label">Discount</string>
+    <string name="grand_total_label">Grand Total</string>
+    <string name="clear_bill">Clear Bill</string>
+    <string name="preview_bill">Customer Preview</string>
+    <string name="download_png">Download PNG</string>
+    <string name="download_pdf">Download PDF</string>
+    <string name="send_whatsapp">Send via WhatsApp</string>
+    <string name="add_product">Add Product</string>
+    <string name="edit_product">Edit Product</string>
+    <string name="bulk_update_profit">Bulk Update Profit %</string>
+    <string name="export_backup">Export Full Backup (.json)</string>
+    <string name="restore_backup">Restore Backup (.json)</string>
+    <string name="save_settings">Save Shop Details</string>
+    <string name="offline_badge">100% Offline Ready</string>
+</resources>
