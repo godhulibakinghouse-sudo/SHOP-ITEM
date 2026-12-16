@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-android-apk:
-    name: Build Debug APK (API 21 - 34)
+    name: Build Debug APK (API 23 - 34)
     runs-on: ubuntu-latest
 
     steps:
