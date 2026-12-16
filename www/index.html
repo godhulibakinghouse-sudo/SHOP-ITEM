@@ -1,472 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Shop Pricing & Billing Manager</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: 50px;
-    }
-
-    .topbar {
-      background: #1d4ed8;
-      color: #ffffff;
-      padding: 14px 16px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    .topbar h1 {
-      margin: 0;
-      font-size: 1.2rem;
-    }
-
-    .tabs {
-      display: -webkit-flex;
-      display: flex;
-      background: #ffffff;
-      border-bottom: 2px solid #cbd5e1;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .tab-btn {
-      -webkit-flex: 1;
-      flex: 1;
-      padding: 13px 6px;
-      border: none;
-      background: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #64748b;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-    }
-
-    .tab-btn.active {
-      color: #1d4ed8;
-      border-bottom: 3px solid #1d4ed8;
-      background: #eff6ff;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 14px auto;
-      padding: 0 12px;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      border: 1px solid #e2e8f0;
-    }
-
-    .card h2 {
-      margin: 0 0 12px 0;
-      font-size: 1.05rem;
-      color: #1e40af;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 8px;
-    }
-
-    .row-2, .row-3 {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-wrap: wrap;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .col-half {
-      -webkit-flex: 1 1 48%;
-      flex: 1 1 48%;
-      min-width: 140px;
-    }
-
-    .col-third {
-      -webkit-flex: 1 1 30%;
-      flex: 1 1 30%;
-      min-width: 110px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #334155;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="tel"],
-    input[type="password"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: #0f172a;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-primary { background: #1d4ed8; color: #ffffff; }
-    .btn-success { background: #15803d; color: #ffffff; }
-    .btn-danger { background: #dc2626; color: #ffffff; }
-    .btn-warning { background: #d97706; color: #ffffff; }
-    .btn-outline { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-    .btn-block { width: 100%; display: block; }
-
-    .calc-preview {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-justify-content: space-around;
-      justify-content: space-around;
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 10px;
-      margin: 12px 0;
-      text-align: center;
-    }
-
-    .calc-preview div span {
-      display: block;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .calc-preview div strong {
-      font-size: 1.05rem;
-      color: #15803d;
-    }
-
-    .search-wrapper {
-      position: relative;
-      margin-bottom: 12px;
-    }
-
-    .autocomplete-list {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border: 1px solid #1d4ed8;
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      max-height: 240px;
-      overflow-y: auto;
-      z-index: 100;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.18);
-      display: none;
-    }
-
-    .autocomplete-item {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-align-items: center;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      cursor: pointer;
-    }
-
-    .autocomplete-item img {
-      width: 38px;
-      height: 38px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .autocomplete-info {
-      -webkit-flex: 1;
-      flex: 1;
-    }
-
-    .autocomplete-info .name {
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .autocomplete-info .meta {
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .autocomplete-price {
-      font-weight: 700;
-      color: #1d4ed8;
-      font-size: 0.95rem;
-    }
-
-    .mode-switch {
-      display: -webkit-flex;
-      display: flex;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mode-switch button {
-      -webkit-flex: 1;
-      flex: 1;
-      padding: 8px;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      background: transparent;
-      color: #475569;
-    }
-
-    .mode-switch button.active {
-      background: #ffffff;
-      color: #1d4ed8;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .table-responsive {
-      overflow-x: auto;
-      margin-bottom: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      padding: 9px 6px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .thumb {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-    }
-
-    .qty-input {
-      width: 58px !important;
-      padding: 6px !important;
-      text-align: center;
-    }
-
-    #invoice-preview {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 14px;
-    }
-
-    .inv-header {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-align-items: center;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
-
-    .inv-header img {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .inv-shop-details h3 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #0f172a;
-    }
-
-    .inv-shop-details p {
-      margin: 2px 0 0 0;
-      font-size: 0.82rem;
-      color: #475569;
-    }
-
-    .inv-meta {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      margin-bottom: 10px;
-      background: #f8fafc;
-      padding: 8px;
-      border-radius: 6px;
-    }
-
-    .inv-totals {
-      margin-top: 10px;
-      margin-left: auto;
-      max-width: 240px;
-      font-size: 0.92rem;
-    }
-
-    .inv-totals div {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
-      padding: 4px 0;
-    }
-
-    .inv-totals .grand {
-      border-top: 2px solid #0f172a;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: #1e40af;
-      padding-top: 6px;
-      margin-top: 4px;
-    }
-
-    .action-buttons {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-wrap: wrap;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .action-buttons button {
-      -webkit-flex: 1 1 30%;
-      flex: 1 1 30%;
-      min-width: 130px;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.7);
-      display: none;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-justify-content: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      width: 100%;
-      max-width: 320px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      text-align: center;
-    }
-
-    .modal-box h3 {
-      margin: 0 0 8px 0;
-      color: #dc2626;
-    }
-
-    .modal-box p {
-      margin: 0 0 14px 0;
-      font-size: 0.88rem;
-      color: #475569;
-    }
-
-    .modal-box input {
-      text-align: center;
-      font-size: 1.3rem;
-      letter-spacing: 6px;
-      margin-bottom: 14px;
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #invoice-preview, #invoice-preview * { visibility: visible; }
-      #invoice-preview {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        border: none;
-        padding: 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Shop Pricing & Billing Manager</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: sans-serif; }
+body { margin: 0; padding: 0 0 50px 0; background: #f1f5f9; color: #0f172a; }
+.topbar { background: #1d4ed8; color: #fff; padding: 14px; text-align: center; }
+.topbar h1 { margin: 0; font-size: 1.2rem; }
+.tabs { display: flex; background: #fff; border-bottom: 2px solid #cbd5e1; position: sticky; top: 0; z-index: 50; }
+.tab-btn { flex: 1; padding: 13px 6px; border: none; background: none; font-weight: bold; font-size: 0.9rem; color: #64748b; border-bottom: 3px solid transparent; }
+.tab-btn.active { color: #1d4ed8; border-bottom: 3px solid #1d4ed8; background: #eff6ff; }
+.container { max-width: 900px; margin: 14px auto; padding: 0 12px; }
+.section { display: none; }
+.section.active { display: block; }
+.card { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
+.card h2 { margin: 0 0 12px 0; font-size: 1.05rem; color: #1e40af; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.col { flex: 1 1 45%; min-width: 130px; }
+label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; color: #334155; }
+input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; }
+.btn { display: inline-block; padding: 11px 14px; border: none; border-radius: 8px; font-size: 0.92rem; font-weight: bold; text-align: center; cursor: pointer; }
+.btn-primary { background: #1d4ed8; color: #fff; }
+.btn-success { background: #15803d; color: #fff; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn-warning { background: #d97706; color: #fff; }
+.btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #0f172a; }
+.btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+.btn-block { width: 100%; display: block; }
+.calc-box { display: flex; justify-content: space-around; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 10px; margin: 10px 0; text-align: center; }
+.calc-box span { display: block; font-size: 0.78rem; color: #64748b; }
+.calc-box strong { font-size: 1.05rem; color: #15803d; }
+.search-wrap { position: relative; margin-bottom: 12px; }
+.drop-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #1d4ed8; max-height: 220px; overflow-y: auto; z-index: 100; display: none; }
+.drop-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #f1f5f9; }
+.drop-item img, .thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; }
+.mode-box { display: flex; background: #e2e8f0; padding: 4px; border-radius: 8px; margin-bottom: 12px; }
+.mode-box button { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: bold; background: transparent; color: #475569; }
+.mode-box button.active { background: #fff; color: #1d4ed8; }
+.tbl-wrap { overflow-x: auto; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { background: #f8fafc; }
+.qty-in { width: 56px !important; padding: 6px !important; text-align: center; }
+#inv-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+.inv-head { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 10px; }
+.inv-head img { width: 54px; height: 54px; object-fit: contain; border-radius: 8px; }
+.inv-meta { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 10px; background: #f8fafc; padding: 8px; border-radius: 6px; }
+.inv-tot { margin-top: 10px; margin-left: auto; max-width: 240px; font-size: 0.92rem; }
+.inv-tot div { display: flex; justify-content: space-between; padding: 4px 0; }
+.inv-tot .grand { border-top: 2px solid #0f172a; font-weight: bold; font-size: 1.1rem; color: #1e40af; padding-top: 6px; }
+.act-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.act-btns button { flex: 1 1 30%; min-width: 120px; }
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+.modal-card { background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 310px; text-align: center; }
+.modal-card input { text-align: center; font-size: 1.3rem; letter-spacing: 5px; margin: 12px 0; }
+@media print {
+  body * { visibility: hidden; }
+  #inv-box, #inv-box * { visibility: visible; }
+  #inv-box { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+}
+</style>
 </head>
 <body>
 
-  <div class="topbar">
-    <h1 id="header-shop-title">Shop Pricing & Billing Manager</h1>
+<div class="topbar"><h1 id="hdr-title">Shop Pricing & Billing Manager</h1></div>
+
+<div class="tabs">
+  <button type="button" class="tab-btn active" id="btn-tab-billing">1. Billing / Quote</button>
+  <button type="button" class="tab-btn" id="btn-tab-products">2. Products & Rates</button>
+  <button type="button" class="tab-btn" id="btn-tab-settings">3. Shop & Backup</button>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: BILLING -->
+  <div id="sec-billing" class="section active">
+    <div class="card">
+      <h2>Create Customer Bill / Price List</h2>
+      <label>Select Pricing Mode:</label>
+      <div class="mode-box">
+        <button type="button" id="btn-retail" class="active">Retail Price</button>
+        <button type="button" id="btn-wholesale">Wholesale Price</button>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Customer Name</label>
+          <input type="text" id="cust-name" placeholder="Customer name">
+        </div>
+        <div class="col">
+          <label>Customer WhatsApp</label>
+          <input type="tel" id="cust-phone" value="+91" placeholder="+919876543210">
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <label>Search & Add Product</label>
+        <input type="text" id="bill-search" placeholder="Type product name or code..." autocomplete="off">
+        <div id="drop-list" class="drop-list"></div>
+      </div>
+
+      <div id="ed-wrap" class="tbl-wrap" style="display:none;">
+        <table>
+          <thead><tr><th>Item</th><th>Rate</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+          <tbody id="ed-body"></tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Discount Type</label>
+          <select id="disc-type">
+            <option value="flat">Flat Amount (₹)</option>
+            <option value="percent">Percentage (%)</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Discount Value</label>
+          <input type="number" id="disc-val" value="0" min="0" step="any">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; border:none;">Customer Bill Preview</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-clear-bill">Clear Bill</button>
+      </div>
+
+      <div id="inv-box">
+        <div class="inv-head">
+          <img id="prev-logo" src="" style="display:none;">
+          <div>
+            <h3 id="prev-shop" style="margin:0;">My Shop Name</h3>
+            <p id="prev-addr" style="margin:2px 0 0 0; font-size:0.82rem; color:#475569;">Shop Address & Phone</p>
+          </div>
+        </div>
+        <div class="inv-meta">
+          <div><strong>Customer:</strong> <span id="prev-cust">Walk-in Customer</span></div>
+          <div><strong>Date:</strong> <span id="prev-date"></span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Img</th><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody id="prev-body"><tr><td colspan="5" style="text-align:center; color:#64748b;">No items added</td></tr></tbody>
+          </table>
+        </div>
+        <div class="inv-tot">
+          <div><span>Subtotal:</span><span id="prev-sub">₹0.00</span></div>
+          <div id="prev-disc-row" style="display:none; color:#15803d;"><span>Discount:</span><span id="prev-disc">-₹0.00</span></div>
+          <div class="grand"><span>Grand Total:</span><span id="prev-grand">₹0.00</span></div>
+        </div>
+      </div>
+
+      <div class="act-btns">
+        <button type="button" class="btn btn-primary" id="btn-png">Download PNG</button>
+        <button type="button" class="btn btn-warning" id="btn-pdf">Print / PDF</button>
+        <button type="button" class="btn btn-success" id="btn-wa">WhatsApp</button>
+      </div>
+    </div>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab-btn active" id="nav-billing" onclick="switchTab('billing')">1. Billing / Quote</button>
-    <button type="button" class="tab-btn" id="nav-products" onclick="switchTab('products')">2. Products & Rates</button>
-    <button type="button" class="tab-btn" id="nav-settings" onclick="switchTab('settings')">3. Shop & Backup</button>
-  </div>
-
-  <div class="container">
-
-    <!-- TAB 1: BILLING -->
-    <div id="tab-billing" class="section active">
-      <div class="card">
-        <h2>Create Customer Bill / Price List</h2>
-
-        <label>Select Pricing Mode:</label>
+  <!-- TAB 2: PRODUCTS -->
+  <div id="sec-products" class="section">
+    <div class="card">
+      <h2 id="form-title">Add New Product</h2>
+      <input type="hidden" id="edit-id">
+      <div class="row">
+        <div class="col">
+          <label>Product Code</label>
+          <input type="text" id="p-code" placeholder="PRD-001">
+        </div>
+        <div class="col">
+          <label>Product Name *</label>
+          <input type="text" id="p-name" placeholder="Item name">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label>Cost Price (₹) *</label>
+          <input type="number" id="p-cost" placeholder="0" min="0" step="any">
+        </div>
+        <div class="col">
+          <label>Retail Profit (%)</label>
+          <input type="number" id="p-rpct" placeholder="25" min="0" step="any">
+        </div>
+        <div class="col">
+          <label>Wholesale Profit (%)</label>
