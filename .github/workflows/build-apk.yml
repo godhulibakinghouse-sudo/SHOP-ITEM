@@ -40,7 +40,7 @@ jobs:
       - name: Copy www/index.html & Sync Capacitor Plugins
         run: npx cap sync android
 
-      - name: Apply Universal Android Compatibility (minSdk 21, targetSdk 34, Manifest)
+      - name: Apply Universal Android Compatibility (minSdk 23, targetSdk 34, Manifest)
         run: node scripts/configure-android.mjs
 
       - name: Make Gradle Wrapper Executable
