@@ -2,86 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Shop Billing Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Pricing & Billing Manager</title>
   <style>
     :root {
-      --primary: #0F4E5F;
-      --primary-dark: #093541;
-      --primary-soft: #E3F2F6;
-      --accent: #B45309;
-      --accent-soft: #FEF3C7;
-      --whatsapp: #0D7A5F;
-      --danger: #DC2626;
-      --danger-soft: #FEE2E2;
-      --bg: #F4F7F8;
-      --surface: #FFFFFF;
-      --surface-alt: #F8FAFC;
-      --text: #0F172A;
-      --text-muted: #475569;
-      --border: #CBD5E1;
-      --border-light: #E2E8F0;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --success: #15803d;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    html, body {
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.45;
+      padding-bottom: 40px;
     }
 
-    body {
-      padding-bottom: 84px;
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
-    /* Top App Header */
-    .app-header {
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--primary);
-      color: #FFFFFF;
-      padding: 12px 16px;
-      padding-top: calc(12px + env(safe-area-inset-top, 0px));
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
-    .app-header-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.2px;
-    }
-
-    .offline-pill {
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 11px;
+    .tab-btn {
+      flex: 1;
+      padding: 12px 8px;
+      border: none;
+      background: none;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
     }
 
-    /* Container */
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #eff6ff;
+    }
+
     .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px;
+      max-width: 900px;
+      margin: 16px auto;
+      padding: 0 12px;
     }
 
     .section {
@@ -92,1809 +86,397 @@
       display: block;
     }
 
-    /* Cards */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 0 0 10px 0;
-    }
-
-    /* Forms & Inputs */
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="tel"],
-    textarea,
-    select {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+      background: var(--card);
       border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--text);
-      font-size: 15px;
-      font-family: inherit;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
     }
 
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15, 78, 95, 0.16);
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    @media (max-width: 480px) {
-      .grid-2.stack-xs {
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Segmented Toggle */
-    .segmented {
-      display: flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .segmented button {
-      flex: 1;
-      min-height: 42px;
-      border: none;
-      background: transparent;
-      border-radius: 9px;
-      font-size: 14px;
+    label {
+      display: block;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 8px;
+      margin-bottom: 4px;
+      color: #334155;
     }
 
-    .segmented button.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(15, 78, 95, 0.25);
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
     }
 
-    /* Touch-friendly Buttons */
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 48px;
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 11px 16px;
       border: none;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      font-family: inherit;
-      width: 100%;
+      transition: 0.15s;
     }
 
-    .btn-primary { background: var(--primary); color: #FFFFFF; }
-    .btn-whatsapp { background: var(--whatsapp); color: #FFFFFF; }
-    .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); }
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-    .btn-ghost {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border-light);
-    }
-    .btn-sm {
-      min-height: 40px;
-      padding: 6px 10px;
-      font-size: 13px;
-      width: auto;
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+
+    .calc-preview {
+      display: flex;
+      justify-content: space-around;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 12px 0;
+      text-align: center;
     }
 
-    /* Autocomplete Search Dropdown */
-    .search-wrap {
+    .calc-preview div span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .calc-preview div strong {
+      font-size: 1.05rem;
+      color: var(--success);
+    }
+
+    .search-wrapper {
       position: relative;
+      margin-bottom: 12px;
     }
 
-    .autocomplete-dropdown {
+    .autocomplete-list {
       position: absolute;
+      top: 100%;
       left: 0;
       right: 0;
-      top: 100%;
-      margin-top: 4px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-      z-index: 60;
-      max-height: 300px;
+      background: #fff;
+      border: 1px solid var(--primary);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      max-height: 260px;
       overflow-y: auto;
+      z-index: 100;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
       display: none;
     }
 
-    .autocomplete-dropdown.open {
-      display: block;
-    }
-
-    .ac-item {
+    .autocomplete-item {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid #f1f5f9;
       cursor: pointer;
     }
 
-    .ac-item:last-child { border-bottom: none; }
-    .ac-item:active { background: var(--primary-soft); }
+    .autocomplete-item:hover {
+      background: #eff6ff;
+    }
+
+    .autocomplete-item img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .autocomplete-info {
+      flex: 1;
+    }
+
+    .autocomplete-info .name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .autocomplete-info .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .autocomplete-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-switch button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: #475569;
+    }
+
+    .mode-switch button.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #334155;
+    }
 
     .thumb {
       width: 44px;
       height: 44px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
       object-fit: cover;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--primary);
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .price-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 5px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    /* Bill Line Items */
-    .bill-item {
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 10px;
-      background: var(--surface-alt);
-    }
-
-    .bill-item-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bill-item-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
     }
 
     .qty-input {
-      width: 56px !important;
-      min-height: 42px !important;
+      width: 65px !important;
+      padding: 6px !important;
       text-align: center;
-      font-weight: 700;
-      padding: 4px !important;
     }
 
-    /* Totals Box */
-    .summary-row {
+    #invoice-preview {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .inv-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .inv-header img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .inv-shop-details h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #0f172a;
+    }
+
+    .inv-shop-details p {
+      margin: 2px 0 0 0;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .inv-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-      font-size: 15px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
     }
 
-    .grand-total-box {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 10px 0 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    /* Customer Preview (Strictly Hides Cost & Profit %) */
-    .preview-paper {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+    .inv-totals {
       margin-top: 12px;
+      margin-left: auto;
+      max-width: 260px;
+      font-size: 0.95rem;
     }
 
-    .preview-header {
+    .inv-totals div {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      padding: 4px 0;
     }
 
-    .preview-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
-      font-size: 13px;
-    }
-
-    .preview-table th {
-      background: var(--primary);
-      color: #FFFFFF;
-      text-align: left;
-      padding: 8px 6px;
-    }
-
-    .preview-table td {
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border-light);
-      vertical-align: middle;
-    }
-
-    .text-right { text-align: right; }
-    .text-center { text-align: center; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-    /* Product Catalogue Cards */
-    .product-card {
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #FFFFFF;
-    }
-
-    .pricing-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pill-retail {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .pill-wholesale {
-      background: var(--accent-soft);
-      color: #78350F;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 70;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    .bottom-nav button {
-      flex: 1;
-      min-height: 60px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-
-    .bottom-nav button.active {
-      color: var(--primary);
+    .inv-totals .grand {
+      border-top: 2px solid #0f172a;
       font-weight: 700;
-      background: rgba(15, 78, 95, 0.06);
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      padding-top: 6px;
+      margin-top: 4px;
     }
 
-    /* Modal */
-    .modal-backdrop {
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 100;
+      background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
+      z-index: 999;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #FFFFFF;
-      border-radius: 16px;
-      max-width: 480px;
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
       width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 16px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 120;
-      display: none;
-      max-width: 90%;
+      max-width: 340px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
 
-    /* Print / PDF Stylesheet */
+    .modal-box h3 {
+      margin: 0 0 8px 0;
+      color: var(--danger);
+    }
+
+    .modal-box p {
+      margin: 0 0 14px 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .modal-box input {
+      text-align: center;
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      margin-bottom: 14px;
+    }
+
     @media print {
-      body {
-        background: #FFFFFF !important;
-        padding: 0 !important;
+      body * {
+        visibility: hidden;
       }
-      .app-header, .bottom-nav, .no-print, #tab-products, #tab-settings {
+      #invoice-preview, #invoice-preview * {
+        visibility: visible;
+      }
+      #invoice-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        padding: 0;
+      }
+      .no-print {
         display: none !important;
-      }
-      #tab-billing {
-        display: block !important;
-      }
-      #billing-builder-controls {
-        display: none !important;
-      }
-      #customer-preview-card {
-        display: block !important;
-        border: none !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .preview-paper {
-        border: none !important;
-        padding: 0 !important;
       }
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div>
-      <h1 class="app-header-title" id="header-shop-title">Shop Billing Manager</h1>
-    </div>
-    <span class="offline-pill" id="runtime-badge">100% Offline</span>
-  </header>
 
-  <main class="container">
-    <!-- ==================== 1. BILLING / QUOTATION ==================== -->
-    <section id="tab-billing" class="section active">
-      <div id="billing-builder-controls">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h2 class="card-title" style="margin:0;">1. Billing &amp; Quotation</h2>
-            <button type="button" class="btn btn-danger btn-sm" onclick="clearBill()">Clear Bill</button>
-          </div>
-
-          <div class="segmented" aria-label="Price Mode">
-            <button type="button" id="mode-retail-btn" class="active" onclick="setPriceMode('retail')">Retail Price</button>
-            <button type="button" id="mode-wholesale-btn" onclick="setPriceMode('wholesale')">Wholesale Price</button>
-          </div>
-
-          <div class="segmented" aria-label="Document Type">
-            <button type="button" id="doc-bill-btn" class="active" onclick="setDocType('BILL')">Bill / Invoice</button>
-            <button type="button" id="doc-quote-btn" onclick="setDocType('QUOTATION')">Quotation</button>
-          </div>
-
-          <div class="grid-2 stack-xs">
-            <div class="field">
-              <label for="cust-name">Customer Name</label>
-              <input type="text" id="cust-name" placeholder="Walk-in Customer" oninput="renderBillAndPreview()" />
-            </div>
-            <div class="field">
-              <label for="cust-whatsapp">Customer WhatsApp (+91)</label>
-              <input type="tel" id="cust-whatsapp" placeholder="9876543210" oninput="renderBillAndPreview()" />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="discount-val">Discount</label>
-              <input type="number" id="discount-val" min="0" step="0.01" placeholder="0" oninput="renderBillAndPreview()" />
-            </div>
-            <div class="field">
-              <label>Discount Type</label>
-              <div class="segmented" style="margin:0;">
-                <button type="button" id="disc-flat-btn" class="active" onclick="setDiscountType('flat')">&#8377; Flat</button>
-                <button type="button" id="disc-pct-btn" onclick="setDiscountType('percent')">% Pct</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Search-to-Add -->
-        <div class="card">
-          <h2 class="card-title">Add Product to Bill</h2>
-          <div class="search-wrap">
-            <input
-              type="text"
-              id="bill-search-input"
-              placeholder="Type product name or code..."
-              autocomplete="off"
-              oninput="handleBillSearch()"
-              onfocus="handleBillSearch()"
-            />
-            <div id="bill-autocomplete" class="autocomplete-dropdown"></div>
-          </div>
-        </div>
-
-        <!-- Itemized Bill List -->
-        <div class="card">
-          <h2 class="card-title">Bill Items</h2>
-          <div id="bill-items-container"></div>
-
-          <div id="bill-totals-container" style="display:none;">
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <span class="mono" id="bill-subtotal">&#8377;0</span>
-            </div>
-            <div class="summary-row" id="bill-discount-row" style="display:none; color:var(--accent);">
-              <span id="bill-discount-label">Discount</span>
-              <span class="mono" id="bill-discount-amt">-&#8377;0</span>
-            </div>
-            <div class="grand-total-box">
-              <span>Grand Total</span>
-              <span class="mono" id="bill-grand-total">&#8377;0</span>
-            </div>
-
-            <div class="grid-2" style="margin-bottom:8px;">
-              <button type="button" class="btn btn-outline" onclick="downloadReceiptPng()">Download PNG</button>
-              <button type="button" class="btn btn-outline" onclick="downloadReceiptPdf()">Download PDF</button>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="btn btn-ghost" onclick="printReceipt()">Print Layout</button>
-              <button type="button" class="btn btn-whatsapp" onclick="sendViaWhatsApp()">Send via WhatsApp</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Clean Customer Preview (No Purchase Price / No Profit %) -->
-      <div class="card" id="customer-preview-card" style="display:none;">
-        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center;">
-          <h2 class="card-title" style="margin:0;">Customer Preview</h2>
-          <span style="font-size:11px; color:var(--text-muted);">Cost &amp; Profit % hidden</span>
-        </div>
-        <div id="customer-preview-content" class="preview-paper"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. PRODUCT LIST & PRICING ==================== -->
-    <section id="tab-products" class="section">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 class="card-title" style="margin:0;">2. Product List &amp; Pricing</h2>
-          <button type="button" class="btn btn-accent btn-sm" onclick="openBulkProfitModal()">Bulk Profit %</button>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:10px;">
-          <button type="button" class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
-          <input type="text" id="inventory-search" placeholder="Search name or code..." oninput="renderInventory()" />
-        </div>
-
-        <div id="inventory-list"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. SHOP SETTINGS & BACKUP ==================== -->
-    <section id="tab-settings" class="section">
-      <div class="card">
-        <h2 class="card-title">3. Shop Branding &amp; Header</h2>
-
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <div class="thumb" style="width:68px; height:68px; border-radius:12px;" id="shop-logo-preview">SHOP</div>
-          <div style="flex:1;">
-            <label for="shop-logo-file" class="btn btn-outline btn-sm" style="display:inline-flex;">Upload Shop Logo</label>
-            <input type="file" id="shop-logo-file" accept="image/*" style="display:none;" onchange="handleShopLogoUpload(event)" />
-            <button type="button" class="btn btn-danger btn-sm" style="margin-left:6px;" onclick="clearShopLogo()">Remove</button>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Auto-compressed via Canvas (max 200x200px)</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="shop-name">Shop Name</label>
-          <input type="text" id="shop-name" placeholder="e.g., Sharma General Store" />
-        </div>
-        <div class="field">
-          <label for="shop-address">Address</label>
-          <textarea id="shop-address" placeholder="Shop address, city, pincode"></textarea>
-        </div>
-        <div class="field">
-          <label for="shop-phone">Phone / WhatsApp Number</label>
-          <input type="tel" id="shop-phone" placeholder="+91 9876543210" />
-        </div>
-        <button type="button" class="btn btn-primary" onclick="saveShopSettings()">Save Shop Details</button>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Complete Backup &amp; Restore (Google Drive Friendly)</h2>
-        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
-          All data is auto-saved locally. Export a dated <code>.json</code> file containing your shop details, logo, products, and compressed images to upload to Google Drive or restore anytime.
-        </p>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button type="button" class="btn btn-primary" onclick="exportBackupJson()">Export Full Backup (.json)</button>
-          <label for="restore-json-file" class="btn btn-outline">Restore Backup (.json)</label>
-          <input type="file" id="restore-json-file" accept=".json,application/json" style="display:none;" onchange="handleRestoreFileSelect(event)" />
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Tab Navigation -->
-  <nav class="bottom-nav no-print" aria-label="Main Tabs">
-    <button type="button" id="nav-billing" class="active" onclick="switchTab('billing')">
-      <span>&#129534;</span>
-      <span>Billing</span>
-    </button>
-    <button type="button" id="nav-products" onclick="switchTab('products')">
-      <span>&#128230;</span>
-      <span>Products</span>
-    </button>
-    <button type="button" id="nav-settings" onclick="switchTab('settings')">
-      <span>&#9881;&#65039;</span>
-      <span>Settings</span>
-    </button>
-  </nav>
-
-  <!-- Product Add/Edit Modal -->
-  <div id="product-modal" class="modal-backdrop">
-    <div class="modal-card">
-      <h2 class="card-title" id="prod-modal-title">Add Product</h2>
-      <input type="hidden" id="prod-edit-id" />
-
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
-        <div class="thumb" style="width:64px; height:64px;" id="prod-img-preview">IMG</div>
-        <div>
-          <label for="prod-img-file" class="btn btn-outline btn-sm" style="display:inline-flex;">Upload Image (200px)</label>
-          <input type="file" id="prod-img-file" accept="image/*" style="display:none;" onchange="handleProductImgUpload(event)" />
-          <button type="button" class="btn btn-danger btn-sm" onclick="clearProductImg()">Clear</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="prod-code">Product Code</label>
-          <input type="text" id="prod-code" placeholder="PRD-001" />
-        </div>
-        <div class="field">
-          <label for="prod-cost">Cost Price (&#8377;)</label>
-          <input type="number" id="prod-cost" min="0" step="0.01" placeholder="0" oninput="updateLiveProductCalc()" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="prod-name">Product Name</label>
-        <input type="text" id="prod-name" placeholder="e.g., Basmati Rice 5kg" />
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="prod-retail-pct">Retail Profit (%)</label>
-          <input type="number" id="prod-retail-pct" min="0" step="0.1" value="20" oninput="updateLiveProductCalc()" />
-        </div>
-        <div class="field">
-          <label for="prod-wholesale-pct">Wholesale Profit (%)</label>
-          <input type="number" id="prod-wholesale-pct" min="0" step="0.1" value="10" oninput="updateLiveProductCalc()" />
-        </div>
-      </div>
-
-      <div class="pricing-pills" style="margin-bottom:14px;">
-        <div class="pill-retail">
-          <div style="font-size:11px; font-weight:700;">RETAIL PRICE</div>
-          <div class="mono" style="font-size:16px; font-weight:700;" id="live-retail-price">&#8377;0</div>
-          <div style="font-size:11px;" id="live-retail-profit">Profit: &#8377;0</div>
-        </div>
-        <div class="pill-wholesale">
-          <div style="font-size:11px; font-weight:700;">WHOLESALE PRICE</div>
-          <div class="mono" style="font-size:16px; font-weight:700;" id="live-wholesale-price">&#8377;0</div>
-          <div style="font-size:11px;" id="live-wholesale-profit">Profit: &#8377;0</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <button type="button" class="btn btn-ghost" onclick="closeProductModal()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="saveProduct()">Save Product</button>
-      </div>
-    </div>
+  <div class="topbar">
+    <h1 id="header-shop-title">Shop Pricing & Billing Manager</h1>
   </div>
 
-  <!-- Bulk Update Profit Modal -->
-  <div id="bulk-modal" class="modal-backdrop">
-    <div class="modal-card">
-      <h2 class="card-title">Bulk Update Profit %</h2>
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
-        Update Retail and/or Wholesale profit % for all products. Leave blank to keep existing values.
-      </p>
-      <div class="field">
-        <label for="bulk-retail-pct">New Retail Profit (%)</label>
-        <input type="number" id="bulk-retail-pct" min="0" step="0.1" placeholder="Optional" />
-      </div>
-      <div class="field">
-        <label for="bulk-wholesale-pct">New Wholesale Profit (%)</label>
-        <input type="number" id="bulk-wholesale-pct" min="0" step="0.1" placeholder="Optional" />
-      </div>
-      <div class="grid-2">
-        <button type="button" class="btn btn-ghost" onclick="closeBulkProfitModal()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="applyBulkProfit()">Apply to All</button>
-      </div>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('billing', this)">1. Billing / Quote</button>
+    <button class="tab-btn" onclick="switchTab('products', this)">2. Products & Rates</button>
+    <button class="tab-btn" onclick="switchTab('settings', this)">3. Shop & Backup</button>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div class="container">
 
-  <script>
-    // ==================== STATE & STORAGE ====================
-    const STORAGE_KEY_SETTINGS = 'shopbill_settings_v1';
-    const STORAGE_KEY_PRODUCTS = 'shopbill_products_v1';
+    <div id="tab-billing" class="section active">
+      <div class="card">
+        <h2>Create Customer Bill / Price List</h2>
 
-    let shopSettings = { shopName: '', address: '', phone: '', logo: '' };
-    let products = [];
-    let billItems = []; // [{ productId, qty }]
-    let priceMode = 'retail'; // 'retail' | 'wholesale'
-    let docType = 'BILL'; // 'BILL' | 'QUOTATION'
-    let discountType = 'flat'; // 'flat' | 'percent'
-    let pendingProdImg = '';
-
-    function isCapacitorAndroid() {
-      return !!(window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : true));
-    }
-
-    function getCapPlugins() {
-      if (window.Capacitor && window.Capacitor.Plugins) {
-        return window.Capacitor.Plugins;
-      }
-      return null;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
-    }
-
-    function loadData() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (s) shopSettings = Object.assign({ shopName: '', address: '', phone: '', logo: '' }, JSON.parse(s));
-        const p = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (p) products = JSON.parse(p) || [];
-      } catch (e) {
-        console.error('Failed to load localStorage', e);
-      }
-      applySettingsToUI();
-      renderInventory();
-      renderBillAndPreview();
-      if (isCapacitorAndroid()) {
-        document.getElementById('runtime-badge').textContent = 'Android Offline APK';
-      }
-    }
-
-    function persistSettings() {
-      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(shopSettings));
-    }
-
-    function persistProducts() {
-      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
-    }
-
-    function formatInr(val) {
-      const num = Math.round((Number(val) || 0) * 100) / 100;
-      try {
-        return '\u20B9' + num.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-      } catch (_) {
-        return '\u20B9' + num.toFixed(2);
-      }
-    }
-
-    function calcRetailPrice(prod) {
-      const cost = Number(prod.costPrice) || 0;
-      const pct = Number(prod.retailProfitPct) || 0;
-      return Math.round(cost * (1 + pct / 100) * 100) / 100;
-    }
-
-    function calcWholesalePrice(prod) {
-      const cost = Number(prod.costPrice) || 0;
-      const pct = Number(prod.wholesaleProfitPct) || 0;
-      return Math.round(cost * (1 + pct / 100) * 100) / 100;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // ==================== NAVIGATION ====================
-    function switchTab(tab) {
-      ['billing', 'products', 'settings'].forEach((t) => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
-      });
-      if (tab === 'billing') {
-        renderBillAndPreview();
-      } else if (tab === 'products') {
-        renderInventory();
-      }
-    }
-
-    // ==================== CANVAS IMAGE COMPRESSION (200x200px) ====================
-    function compressImageFile(file, maxDim, callback) {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
-          const w = Math.max(1, Math.round(img.width * scale));
-          const h = Math.max(1, Math.round(img.height * scale));
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.8));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // ==================== 1. SHOP BRANDING & SETTINGS ====================
-    function applySettingsToUI() {
-      document.getElementById('shop-name').value = shopSettings.shopName || '';
-      document.getElementById('shop-address').value = shopSettings.address || '';
-      document.getElementById('shop-phone').value = shopSettings.phone || '';
-      document.getElementById('header-shop-title').textContent = shopSettings.shopName || 'Shop Billing Manager';
-      const logoBox = document.getElementById('shop-logo-preview');
-      if (shopSettings.logo) {
-        logoBox.innerHTML = '<img src="' + shopSettings.logo + '" alt="Shop Logo" />';
-      } else {
-        logoBox.textContent = 'SHOP';
-      }
-    }
-
-    function handleShopLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, 200, function(dataUrl) {
-        shopSettings.logo = dataUrl;
-        persistSettings();
-        applySettingsToUI();
-        renderBillAndPreview();
-        showToast('Shop logo compressed & saved!');
-      });
-    }
-
-    function clearShopLogo() {
-      shopSettings.logo = '';
-      persistSettings();
-      applySettingsToUI();
-      renderBillAndPreview();
-    }
-
-    function saveShopSettings() {
-      shopSettings.shopName = document.getElementById('shop-name').value.trim();
-      shopSettings.address = document.getElementById('shop-address').value.trim();
-      shopSettings.phone = document.getElementById('shop-phone').value.trim();
-      persistSettings();
-      applySettingsToUI();
-      renderBillAndPreview();
-      showToast('Shop settings saved!');
-    }
-
-    // ==================== 2. DUAL PRICING & PRODUCT MANAGEMENT ====================
-    function generateNextProductCode() {
-      let maxNum = products.length;
-      products.forEach((p) => {
-        const m = /^PRD-(\d+)$/i.exec((p.code || '').trim());
-        if (m) {
-          const n = parseInt(m[1], 10);
-          if (n > maxNum) maxNum = n;
-        }
-      });
-      return 'PRD-' + String(maxNum + 1).padStart(3, '0');
-    }
-
-    function openProductModal(editId) {
-      const modal = document.getElementById('product-modal');
-      if (editId) {
-        const p = products.find((x) => x.id === editId);
-        if (!p) return;
-        document.getElementById('prod-modal-title').textContent = 'Edit Product';
-        document.getElementById('prod-edit-id').value = p.id;
-        document.getElementById('prod-code').value = p.code;
-        document.getElementById('prod-name').value = p.name;
-        document.getElementById('prod-cost').value = p.costPrice;
-        document.getElementById('prod-retail-pct').value = p.retailProfitPct;
-        document.getElementById('prod-wholesale-pct').value = p.wholesaleProfitPct;
-        pendingProdImg = p.image || '';
-      } else {
-        document.getElementById('prod-modal-title').textContent = 'Add Product';
-        document.getElementById('prod-edit-id').value = '';
-        document.getElementById('prod-code').value = generateNextProductCode();
-        document.getElementById('prod-name').value = '';
-        document.getElementById('prod-cost').value = '';
-        document.getElementById('prod-retail-pct').value = '20';
-        document.getElementById('prod-wholesale-pct').value = '10';
-        pendingProdImg = '';
-      }
-      renderPendingProductImg();
-      updateLiveProductCalc();
-      modal.classList.add('open');
-    }
-
-    function closeProductModal() {
-      document.getElementById('product-modal').classList.remove('open');
-    }
-
-    function renderPendingProductImg() {
-      const box = document.getElementById('prod-img-preview');
-      if (pendingProdImg) {
-        box.innerHTML = '<img src="' + pendingProdImg + '" alt="Product" />';
-      } else {
-        box.textContent = 'IMG';
-      }
-    }
-
-    function handleProductImgUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, 200, function(dataUrl) {
-        pendingProdImg = dataUrl;
-        renderPendingProductImg();
-      });
-    }
-
-    function clearProductImg() {
-      pendingProdImg = '';
-      renderPendingProductImg();
-    }
-
-    function updateLiveProductCalc() {
-      const cost = parseFloat(document.getElementById('prod-cost').value) || 0;
-      const rPct = parseFloat(document.getElementById('prod-retail-pct').value) || 0;
-      const wPct = parseFloat(document.getElementById('prod-wholesale-pct').value) || 0;
-      const rPrice = Math.round(cost * (1 + rPct / 100) * 100) / 100;
-      const wPrice = Math.round(cost * (1 + wPct / 100) * 100) / 100;
-      document.getElementById('live-retail-price').textContent = formatInr(rPrice);
-      document.getElementById('live-retail-profit').textContent = 'Profit: ' + formatInr(rPrice - cost);
-      document.getElementById('live-wholesale-price').textContent = formatInr(wPrice);
-      document.getElementById('live-wholesale-profit').textContent = 'Profit: ' + formatInr(wPrice - cost);
-    }
-
-    function saveProduct() {
-      const editId = document.getElementById('prod-edit-id').value;
-      const code = document.getElementById('prod-code').value.trim();
-      const name = document.getElementById('prod-name').value.trim();
-      const costPrice = parseFloat(document.getElementById('prod-cost').value);
-      const retailProfitPct = parseFloat(document.getElementById('prod-retail-pct').value) || 0;
-      const wholesaleProfitPct = parseFloat(document.getElementById('prod-wholesale-pct').value) || 0;
-
-      if (!code || !name || isNaN(costPrice)) {
-        showToast('Enter Product Code, Name, and Cost Price.');
-        return;
-      }
-
-      if (editId) {
-        const idx = products.findIndex((p) => p.id === editId);
-        if (idx >= 0) {
-          products[idx] = { id: editId, code: code, name: name, image: pendingProdImg, costPrice: costPrice, retailProfitPct: retailProfitPct, wholesaleProfitPct: wholesaleProfitPct };
-        }
-      } else {
-        products.unshift({
-          id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-          code: code,
-          name: name,
-          image: pendingProdImg,
-          costPrice: costPrice,
-          retailProfitPct: retailProfitPct,
-          wholesaleProfitPct: wholesaleProfitPct
-        });
-      }
-
-      persistProducts();
-      closeProductModal();
-      renderInventory();
-      renderBillAndPreview();
-      showToast('Product saved!');
-    }
-
-    function deleteProduct(id) {
-      if (!confirm('Delete this product from your catalogue?')) return;
-      products = products.filter((p) => p.id !== id);
-      billItems = billItems.filter((item) => item.productId !== id);
-      persistProducts();
-      renderInventory();
-      renderBillAndPreview();
-      showToast('Product deleted.');
-    }
-
-    function openBulkProfitModal() {
-      if (products.length === 0) {
-        showToast('Add products first before bulk updating.');
-        return;
-      }
-      document.getElementById('bulk-retail-pct').value = '';
-      document.getElementById('bulk-wholesale-pct').value = '';
-      document.getElementById('bulk-modal').classList.add('open');
-    }
-
-    function closeBulkProfitModal() {
-      document.getElementById('bulk-modal').classList.remove('open');
-    }
-
-    function applyBulkProfit() {
-      const rVal = document.getElementById('bulk-retail-pct').value.trim();
-      const wVal = document.getElementById('bulk-wholesale-pct').value.trim();
-      if (!rVal && !wVal) {
-        showToast('Enter at least one profit percentage.');
-        return;
-      }
-      products = products.map((p) => ({
-        id: p.id,
-        code: p.code,
-        name: p.name,
-        image: p.image,
-        costPrice: p.costPrice,
-        retailProfitPct: rVal !== '' ? (parseFloat(rVal) || 0) : p.retailProfitPct,
-        wholesaleProfitPct: wVal !== '' ? (parseFloat(wVal) || 0) : p.wholesaleProfitPct
-      }));
-      persistProducts();
-      closeBulkProfitModal();
-      renderInventory();
-      renderBillAndPreview();
-      showToast('Updated profit % across all products!');
-    }
-
-    function renderInventory() {
-      const q = (document.getElementById('inventory-search').value || '').trim().toLowerCase();
-      const listEl = document.getElementById('inventory-list');
-      const filtered = !q ? products : products.filter((p) =>
-        (p.name || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted);">No products found. Tap "+ Add Product" to get started.</div>';
-        return;
-      }
-
-      listEl.innerHTML = filtered.map((p) => {
-        const rPrice = calcRetailPrice(p);
-        const wPrice = calcWholesalePrice(p);
-        const thumbHtml = p.image
-          ? '<img src="' + p.image + '" alt="" />'
-          : escapeHtml((p.name || 'P').slice(0, 2).toUpperCase());
-
-        return '<div class="product-card">' +
-          '<div style="display:flex; align-items:center; gap:10px;">' +
-            '<div class="thumb">' + thumbHtml + '</div>' +
-            '<div style="flex:1; min-width:0;">' +
-              '<div style="font-size:11px; color:var(--text-muted);" class="mono">' + escapeHtml(p.code) + '</div>' +
-              '<div style="font-weight:700; font-size:15px;">' + escapeHtml(p.name) + '</div>' +
-              '<div style="font-size:12px; color:var(--text-muted);">Cost: <span class="mono">' + formatInr(p.costPrice) + '</span></div>' +
-            '</div>' +
-            '<div style="display:flex; gap:6px;">' +
-              '<button type="button" class="btn btn-outline btn-sm" onclick="openProductModal(\'' + p.id + '\')">Edit</button>' +
-              '<button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct(\'' + p.id + '\')">Del</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="pricing-pills">' +
-            '<div class="pill-retail">' +
-              '<div style="font-size:11px; font-weight:700;">RETAIL (+' + p.retailProfitPct + '%)</div>' +
-              '<div class="mono" style="font-weight:700;">' + formatInr(rPrice) + '</div>' +
-              '<div style="font-size:11px;">Profit: ' + formatInr(rPrice - p.costPrice) + '</div>' +
-            '</div>' +
-            '<div class="pill-wholesale">' +
-              '<div style="font-size:11px; font-weight:700;">WHOLESALE (+' + p.wholesaleProfitPct + '%)</div>' +
-              '<div class="mono" style="font-weight:700;">' + formatInr(wPrice) + '</div>' +
-              '<div style="font-size:11px;">Profit: ' + formatInr(wPrice - p.costPrice) + '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }
-
-    // ==================== 3. LIVE SEARCH-TO-ADD BILLING ====================
-    function setPriceMode(mode) {
-      priceMode = mode;
-      document.getElementById('mode-retail-btn').classList.toggle('active', mode === 'retail');
-      document.getElementById('mode-wholesale-btn').classList.toggle('active', mode === 'wholesale');
-      handleBillSearch();
-      renderBillAndPreview();
-    }
-
-    function setDocType(type) {
-      docType = type;
-      document.getElementById('doc-bill-btn').classList.toggle('active', type === 'BILL');
-      document.getElementById('doc-quote-btn').classList.toggle('active', type === 'QUOTATION');
-      renderBillAndPreview();
-    }
-
-    function setDiscountType(type) {
-      discountType = type;
-      document.getElementById('disc-flat-btn').classList.toggle('active', type === 'flat');
-      document.getElementById('disc-pct-btn').classList.toggle('active', type === 'percent');
-      renderBillAndPreview();
-    }
-
-    function getActiveUnitPrice(prod) {
-      return priceMode === 'retail' ? calcRetailPrice(prod) : calcWholesalePrice(prod);
-    }
-
-    function handleBillSearch() {
-      const input = document.getElementById('bill-search-input');
-      const dropdown = document.getElementById('bill-autocomplete');
-      const q = (input.value || '').trim().toLowerCase();
-
-      if (!q) {
-        dropdown.classList.remove('open');
-        dropdown.innerHTML = '';
-        return;
-      }
-
-      const matches = products.filter((p) =>
-        (p.name || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q)
-      ).slice(0, 8);
-
-      if (matches.length === 0) {
-        dropdown.innerHTML = '<div style="padding:12px; color:var(--text-muted); text-align:center;">No matching products found.</div>';
-        dropdown.classList.add('open');
-        return;
-      }
-
-      dropdown.innerHTML = matches.map((p) => {
-        const activePrice = getActiveUnitPrice(p);
-        const thumbHtml = p.image
-          ? '<img src="' + p.image + '" alt="" />'
-          : escapeHtml((p.name || 'P').slice(0, 2).toUpperCase());
-
-        return '<div class="ac-item" onclick="addProductToBill(\'' + p.id + '\')">' +
-          '<div class="thumb">' + thumbHtml + '</div>' +
-          '<div style="flex:1; min-width:0;">' +
-            '<div style="font-weight:700; font-size:14px;">' + escapeHtml(p.name) + '</div>' +
-            '<div style="font-size:11px; color:var(--text-muted);" class="mono">' + escapeHtml(p.code) + '</div>' +
-          '</div>' +
-          '<div class="price-badge">' + formatInr(activePrice) + '</div>' +
-        '</div>';
-      }).join('');
-      dropdown.classList.add('open');
-    }
-
-    document.addEventListener('click', function(e) {
-      const wrap = document.querySelector('.search-wrap');
-      if (wrap && !wrap.contains(e.target)) {
-        document.getElementById('bill-autocomplete').classList.remove('open');
-      }
-    });
-
-    function addProductToBill(productId) {
-      const existing = billItems.find((x) => x.productId === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        billItems.push({ productId: productId, qty: 1 });
-      }
-      const searchEl = document.getElementById('bill-search-input');
-      searchEl.value = '';
-      document.getElementById('bill-autocomplete').classList.remove('open');
-      renderBillAndPreview();
-    }
-
-    function changeBillQty(productId, delta) {
-      const item = billItems.find((x) => x.productId === productId);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        billItems = billItems.filter((x) => x.productId !== productId);
-      }
-      renderBillAndPreview();
-    }
-
-    function setBillQtyDirect(productId, val) {
-      const qty = parseInt(val, 10);
-      if (isNaN(qty) || qty <= 0) {
-        billItems = billItems.filter((x) => x.productId !== productId);
-      } else {
-        const item = billItems.find((x) => x.productId === productId);
-        if (item) item.qty = qty;
-      }
-      renderBillAndPreview();
-    }
-
-    function removeBillItem(productId) {
-      billItems = billItems.filter((x) => x.productId !== productId);
-      renderBillAndPreview();
-    }
-
-    function clearBill() {
-      billItems = [];
-      document.getElementById('cust-name').value = '';
-      document.getElementById('cust-whatsapp').value = '';
-      document.getElementById('discount-val').value = '';
-      renderBillAndPreview();
-    }
-
-    function computeBillSummary() {
-      const resolvedItems = [];
-      let subtotal = 0;
-      billItems.forEach((entry) => {
-        const prod = products.find((p) => p.id === entry.productId);
-        if (!prod) return;
-        const unitPrice = getActiveUnitPrice(prod);
-        const rowTotal = Math.round(unitPrice * entry.qty * 100) / 100;
-        subtotal += rowTotal;
-        resolvedItems.push({
-          productId: prod.id,
-          code: prod.code,
-          name: prod.name,
-          image: prod.image,
-          qty: entry.qty,
-          unitPrice: unitPrice,
-          rowTotal: rowTotal
-        });
-      });
-      subtotal = Math.round(subtotal * 100) / 100;
-      const discInput = Math.max(0, parseFloat(document.getElementById('discount-val').value) || 0);
-      let discAmt = discountType === 'percent' ? (subtotal * discInput / 100) : discInput;
-      discAmt = Math.min(subtotal, Math.max(0, Math.round(discAmt * 100) / 100));
-      const grandTotal = Math.max(0, Math.round((subtotal - discAmt) * 100) / 100);
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-      return {
-        shop: shopSettings,
-        docType: docType,
-        priceMode: priceMode === 'retail' ? 'Retail Price' : 'Wholesale Price',
-        customerName: (document.getElementById('cust-name').value || '').trim() || 'Walk-in Customer',
-        customerWhatsApp: (document.getElementById('cust-whatsapp').value || '').trim(),
-        dateStr: dateStr,
-        items: resolvedItems,
-        subtotal: subtotal,
-        discountInput: discInput,
-        discountType: discountType,
-        discountAmount: discAmt,
-        grandTotal: grandTotal
-      };
-    }
-
-    function renderBillAndPreview() {
-      const container = document.getElementById('bill-items-container');
-      const totalsEl = document.getElementById('bill-totals-container');
-      const previewCard = document.getElementById('customer-preview-card');
-      const summary = computeBillSummary();
-
-      if (summary.items.length === 0) {
-        container.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted);">No items added yet. Search above to add products.</div>';
-        totalsEl.style.display = 'none';
-        previewCard.style.display = 'none';
-        return;
-      }
-
-      container.innerHTML = summary.items.map((item) => {
-        const entryId = item.productId;
-        const thumbHtml = item.image
-          ? '<img src="' + item.image + '" alt="" />'
-          : escapeHtml((item.name || 'P').slice(0, 2).toUpperCase());
-
-        return '<div class="bill-item">' +
-          '<div class="bill-item-top">' +
-            '<div class="thumb">' + thumbHtml + '</div>' +
-            '<div style="flex:1; min-width:0;">' +
-              '<div style="font-weight:700; font-size:14px;">' + escapeHtml(item.name) + '</div>' +
-              '<div style="font-size:12px; color:var(--text-muted);" class="mono">' + escapeHtml(item.code) + ' &bull; ' + formatInr(item.unitPrice) + '</div>' +
-            '</div>' +
-            '<button type="button" class="btn btn-danger btn-sm" onclick="removeBillItem(\'' + entryId + '\')">Remove</button>' +
-          '</div>' +
-          '<div class="bill-item-bottom">' +
-            '<div class="qty-controls">' +
-              '<button type="button" class="qty-btn" onclick="changeBillQty(\'' + entryId + '\', -1)">-</button>' +
-              '<input type="number" class="qty-input" min="1" value="' + item.qty + '" onchange="setBillQtyDirect(\'' + entryId + '\', this.value)" />' +
-              '<button type="button" class="qty-btn" onclick="changeBillQty(\'' + entryId + '\', 1)">+</button>' +
-            '</div>' +
-            '<div class="mono" style="font-weight:700; font-size:16px; color:var(--primary);">' + formatInr(item.rowTotal) + '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-
-      document.getElementById('bill-subtotal').textContent = formatInr(summary.subtotal);
-      const discRow = document.getElementById('bill-discount-row');
-      if (summary.discountAmount > 0) {
-        discRow.style.display = 'flex';
-        document.getElementById('bill-discount-label').textContent =
-          summary.discountType === 'percent' ? ('Discount (' + summary.discountInput + '%)') : 'Discount';
-        document.getElementById('bill-discount-amt').textContent = '-' + formatInr(summary.discountAmount);
-      } else {
-        discRow.style.display = 'none';
-      }
-      document.getElementById('bill-grand-total').textContent = formatInr(summary.grandTotal);
-
-      totalsEl.style.display = 'block';
-      previewCard.style.display = 'block';
-      renderCustomerPreviewHtml(summary);
-    }
-
-    function renderCustomerPreviewHtml(summary) {
-      const shopName = escapeHtml(summary.shop.shopName || 'My Shop');
-      const logoImg = summary.shop.logo
-        ? '<img src="' + summary.shop.logo + '" alt="Logo" style="width:54px; height:54px; border-radius:10px; object-fit:cover; border:1px solid var(--border-light);" />'
-        : '';
-
-      const rowsHtml = summary.items.map((item) => {
-        const thumbCell = item.image
-          ? '<img src="' + item.image + '" alt="" style="width:28px; height:28px; border-radius:6px; object-fit:cover; vertical-align:middle; margin-right:6px;" />'
-          : '';
-        return '<tr>' +
-          '<td><div style="display:flex; align-items:center;">' + thumbCell + '<span>' + escapeHtml(item.name) + '</span></div></td>' +
-          '<td class="text-center mono">' + item.qty + '</td>' +
-          '<td class="text-right mono">' + formatInr(item.unitPrice) + '</td>' +
-          '<td class="text-right mono" style="font-weight:700;">' + formatInr(item.rowTotal) + '</td>' +
-        '</tr>';
-      }).join('');
-
-      const discHtml = summary.discountAmount > 0
-        ? '<div class="summary-row" style="color:var(--accent);"><span>Discount</span><span class="mono">-' + formatInr(summary.discountAmount) + '</span></div>'
-        : '';
-
-      document.getElementById('customer-preview-content').innerHTML =
-        '<div class="preview-header">' +
-          logoImg +
-          '<div style="flex:1;">' +
-            '<div style="font-size:18px; font-weight:700;">' + shopName + '</div>' +
-            (summary.shop.address ? '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(summary.shop.address) + '</div>' : '') +
-            (summary.shop.phone ? '<div style="font-size:12px; color:var(--text-muted);">Ph: ' + escapeHtml(summary.shop.phone) + '</div>' : '') +
-          '</div>' +
-          '<div class="price-badge">' + escapeHtml(summary.docType) + '</div>' +
-        '</div>' +
-        '<div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">' +
-          '<div><strong>Customer:</strong> ' + escapeHtml(summary.customerName) +
-          (summary.customerWhatsApp ? '<br/><span style="color:var(--text-muted);">WhatsApp: ' + escapeHtml(summary.customerWhatsApp) + '</span>' : '') +
-          '</div>' +
-          '<div class="text-right"><strong>Date:</strong> ' + escapeHtml(summary.dateStr) + '<br/><span style="color:var(--text-muted);">' + escapeHtml(summary.priceMode) + '</span></div>' +
-        '</div>' +
-        '<table class="preview-table">' +
-          '<thead><tr><th>Item</th><th class="text-center">Qty</th><th class="text-right">Rate</th><th class="text-right">Total</th></tr></thead>' +
-          '<tbody>' + rowsHtml + '</tbody>' +
-        '</table>' +
-        '<div class="summary-row"><span>Subtotal</span><span class="mono">' + formatInr(summary.subtotal) + '</span></div>' +
-        discHtml +
-        '<div class="grand-total-box" style="margin-bottom:4px;"><span>Grand Total</span><span class="mono">' + formatInr(summary.grandTotal) + '</span></div>' +
-        '<div style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:8px;">Thank you for your business!</div>';
-    }
-
-    // ==================== 4. OFFLINE CANVAS PNG, PDF & ANDROID CAPACITOR SHARE ====================
-    function loadImageAsync(src) {
-      return new Promise((resolve) => {
-        if (!src) return resolve(null);
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    async function buildReceiptCanvas(summary) {
-      const width = 900;
-      const pad = 44;
-      const logoImg = await loadImageAsync(summary.shop.logo);
-      const itemImgs = await Promise.all(summary.items.map((i) => loadImageAsync(i.image)));
-
-      const rowH = 68;
-      const headerH = 160;
-      const metaH = 90;
-      const tableHeaderH = 44;
-      const totalsH = 190;
-      const height = Math.max(640, headerH + metaH + tableHeaderH + summary.items.length * rowH + totalsH);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, width, height);
-
-      // Top bar
-      ctx.fillStyle = '#0F4E5F';
-      ctx.fillRect(0, 0, width, 14);
-
-      let y = 44;
-      let textX = pad;
-      if (logoImg) {
-        ctx.drawImage(logoImg, pad, y, 86, 86);
-        textX = pad + 104;
-      }
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 30px sans-serif';
-      ctx.fillText(summary.shop.shopName || 'My Shop', textX, y + 32);
-
-      ctx.fillStyle = '#475569';
-      ctx.font = '18px sans-serif';
-      if (summary.shop.address) ctx.fillText(summary.shop.address.slice(0, 54), textX, y + 60);
-      if (summary.shop.phone) ctx.fillText('Ph / WhatsApp: ' + summary.shop.phone, textX, y + 84);
-
-      // Badge
-      ctx.fillStyle = '#E3F2F6';
-      ctx.fillRect(width - pad - 160, y + 4, 160, 38);
-      ctx.fillStyle = '#0F4E5F';
-      ctx.font = 'bold 17px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(summary.docType, width - pad - 80, y + 29);
-      ctx.textAlign = 'left';
-
-      y += 108;
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.beginPath();
-      ctx.moveTo(pad, y);
-      ctx.lineTo(width - pad, y);
-      ctx.stroke();
-
-      y += 28;
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 19px sans-serif';
-      ctx.fillText('Customer: ' + summary.customerName, pad, y);
-      if (summary.customerWhatsApp) {
-        ctx.fillStyle = '#475569';
-        ctx.font = '16px sans-serif';
-        ctx.fillText('WhatsApp: ' + summary.customerWhatsApp, pad, y + 24);
-      }
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '17px sans-serif';
-      ctx.fillText('Date: ' + summary.dateStr, width - pad, y);
-      ctx.fillStyle = '#0F4E5F';
-      ctx.fillText(summary.priceMode, width - pad, y + 24);
-      ctx.textAlign = 'left';
-
-      y += 48;
-      // Table header
-      ctx.fillStyle = '#0F4E5F';
-      ctx.fillRect(pad, y, width - pad * 2, 40);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText('ITEM', pad + 14, y + 26);
-      ctx.textAlign = 'center';
-      ctx.fillText('QTY', pad + 470, y + 26);
-      ctx.textAlign = 'right';
-      ctx.fillText('PRICE', pad + 630, y + 26);
-      ctx.fillText('TOTAL', width - pad - 14, y + 26);
-      ctx.textAlign = 'left';
-
-      y += 52;
-      summary.items.forEach((item, idx) => {
-        const img = itemImgs[idx];
-        if (img) {
-          ctx.drawImage(img, pad + 8, y, 48, 48);
-        } else {
-          ctx.fillStyle = '#F1F5F9';
-          ctx.fillRect(pad + 8, y, 48, 48);
-        }
-        ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText((item.name || '').slice(0, 32), pad + 68, y + 22);
-        ctx.fillStyle = '#64748B';
-        ctx.font = '14px monospace';
-        ctx.fillText(item.code || '', pad + 68, y + 44);
-
-        ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 18px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(item.qty), pad + 470, y + 30);
-        ctx.textAlign = 'right';
-        ctx.font = '17px monospace';
-        ctx.fillText(formatInr(item.unitPrice), pad + 630, y + 30);
-        ctx.font = 'bold 18px monospace';
-        ctx.fillText(formatInr(item.rowTotal), width - pad - 14, y + 30);
-        ctx.textAlign = 'left';
-
-        y += rowH - 8;
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.beginPath();
-        ctx.moveTo(pad, y);
-        ctx.lineTo(width - pad, y);
-        ctx.stroke();
-        y += 8;
-      });
-
-      y += 18;
-      ctx.fillStyle = '#475569';
-      ctx.font = '19px sans-serif';
-      ctx.fillText('Subtotal', width - pad - 320, y);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '19px monospace';
-      ctx.fillText(formatInr(summary.subtotal), width - pad - 14, y);
-      ctx.textAlign = 'left';
-      y += 30;
-
-      if (summary.discountAmount > 0) {
-        ctx.fillStyle = '#B45309';
-        ctx.font = '18px sans-serif';
-        ctx.fillText('Discount', width - pad - 320, y);
-        ctx.textAlign = 'right';
-        ctx.font = '18px monospace';
-        ctx.fillText('-' + formatInr(summary.discountAmount), width - pad - 14, y);
-        ctx.textAlign = 'left';
-        y += 30;
-      }
-
-      ctx.fillStyle = '#0F4E5F';
-      ctx.fillRect(width - pad - 340, y, 340, 52);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('Grand Total', width - pad - 322, y + 33);
-      ctx.textAlign = 'right';
-      ctx.font = 'bold 22px monospace';
-      ctx.fillText(formatInr(summary.grandTotal), width - pad - 14, y + 34);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#64748B';
-      ctx.font = '15px sans-serif';
-      ctx.fillText('Thank you for your business!', width / 2, y + 86);
-      ctx.textAlign = 'left';
-
-      return canvas;
-    }
-
-    function uint8ToBase64(bytes) {
-      let binary = '';
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(binary);
-    }
-
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    async function saveOrShareFileNativeOrBrowser(filename, base64Data, mimeType, shareTitle) {
-      const plugins = getCapPlugins();
-      if (isCapacitorAndroid() && plugins && plugins.Filesystem) {
-        try {
-          // Always write to CACHE (zero storage permissions needed across Android 5-15)
-          await plugins.Filesystem.writeFile({
-            path: filename,
-            data: base64Data,
-            directory: 'CACHE'
-          });
-          // Best-effort save to Documents/ShopBill as well
-          try {
-            await plugins.Filesystem.writeFile({
-              path: 'ShopBill/' + filename,
-              data: base64Data,
-              directory: 'DOCUMENTS',
-              recursive: true
-            });
-          } catch (_) {}
-
-          const uriRes = await plugins.Filesystem.getUri({
-            path: filename,
-            directory: 'CACHE'
-          });
-
-          if (plugins.Share) {
-            await plugins.Share.share({
-              title: shareTitle || filename,
-              url: uriRes.uri,
-              dialogTitle: shareTitle || 'Save or Share File'
-            });
-          } else {
-            showToast('Saved ' + filename + ' in Documents/ShopBill');
-          }
-          return;
-        } catch (err) {
-          console.warn('Capacitor file save fallback:', err);
-        }
-      }
-
-      // Standard Browser Blob Download fallback
-      const binStr = atob(base64Data);
-      const len = binStr.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
-      const blob = new Blob([bytes], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('Downloaded ' + filename);
-    }
-
-    async function downloadReceiptPng() {
-      const summary = computeBillSummary();
-      if (summary.items.length === 0) return showToast('Add items to bill first.');
-      const canvas = await buildReceiptCanvas(summary);
-      const dataUrl = canvas.toDataURL('image/png');
-      const base64Data = dataUrl.split(',')[1];
-      const fname = 'Bill_' + new Date().toISOString().slice(0, 10) + '.png';
-      await saveOrShareFileNativeOrBrowser(fname, base64Data, 'image/png', 'Save or Share Bill PNG');
-    }
-
-    // Pure-JS Offline A4 PDF Generator wrapping high-DPI Canvas JPEG (zero external libraries!)
-    async function downloadReceiptPdf() {
-      const summary = computeBillSummary();
-      if (summary.items.length === 0) return showToast('Add items to bill first.');
-      const canvas = await buildReceiptCanvas(summary);
-      const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-      const jpegBase64 = jpegDataUrl.split(',')[1];
-      const jpegBin = atob(jpegBase64);
-      const imgBytes = new Uint8Array(jpegBin.length);
-      for (let i = 0; i < jpegBin.length; i++) imgBytes[i] = jpegBin.charCodeAt(i);
-
-      const pageW = 595.28;
-      const pageH = 841.89;
-      const margin = 28;
-      const maxW = pageW - margin * 2;
-      const maxH = pageH - margin * 2;
-      const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-      const drawW = (canvas.width * ratio).toFixed(2);
-      const drawH = (canvas.height * ratio).toFixed(2);
-      const drawX = ((pageW - canvas.width * ratio) / 2).toFixed(2);
-      const drawY = (pageH - margin - canvas.height * ratio).toFixed(2);
-
-      const contentStream = 'q\n' + drawW + ' 0 0 ' + drawH + ' ' + drawX + ' ' + drawY + ' cm\n/Im0 Do\nQ\n';
-
-      const enc = (s) => {
-        const arr = new Uint8Array(s.length);
-        for (let i = 0; i < s.length; i++) arr[i] = s.charCodeAt(i) & 0xff;
-        return arr;
-      };
-
-      const parts = [];
-      const offsets = [];
-      let offset = 0;
-      const pushBytes = (u8) => { parts.push(u8); offset += u8.length; };
-      const pushStr = (s) => pushBytes(enc(s));
-
-      pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
-
-      offsets[1] = offset;
-      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-      offsets[2] = offset;
-      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-
-      offsets[3] = offset;
-      pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
-
-      offsets[4] = offset;
-      pushStr('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + canvas.width + ' /Height ' + canvas.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgBytes.length + ' >>\nstream\n');
-      pushBytes(imgBytes);
-      pushStr('\nendstream\nendobj\n');
-
-      offsets[5] = offset;
-      pushStr('5 0 obj\n<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + 'endstream\nendobj\n');
-
-      const xrefOffset = offset;
-      pushStr('xref\n0 6\n0000000000 65535 f \n');
-      for (let i = 1; i <= 5; i++) {
-        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
-      }
-      pushStr('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF');
-
-      const totalLen = parts.reduce((acc, a) => acc + a.length, 0);
-      const pdfBytes = new Uint8Array(totalLen);
-      let pos = 0;
-      parts.forEach((a) => { pdfBytes.set(a, pos); pos += a.length; });
-
-      const pdfBase64 = uint8ToBase64(pdfBytes);
-      const fname = 'Bill_' + new Date().toISOString().slice(0, 10) + '.pdf';
-      await saveOrShareFileNativeOrBrowser(fname, pdfBase64, 'application/pdf', 'Save or Share Bill PDF');
-    }
-
-    function printReceipt() {
-      const summary = computeBillSummary();
-      if (summary.items.length === 0) return showToast('Add items to bill first.');
-      if (typeof window.print === 'function') {
-        window.print();
-      } else {
-        downloadReceiptPdf();
-      }
-    }
-
-    async function sendViaWhatsApp() {
-      const summary = computeBillSummary();
-      if (summary.items.length === 0) return showToast('Add items to bill first.');
-
-      const lines = [];
-      lines.push('*' + (summary.shop.shopName || 'My Shop') + '* (' + summary.docType + ')');
-      if (summary.shop.phone) lines.push('Ph: ' + summary.shop.phone);
-      lines.push('Date: ' + summary.dateStr);
-      lines.push('Customer: ' + summary.customerName);
-      lines.push('------------------------');
-      summary.items.forEach((item, i) => {
-        lines.push((i + 1) + '. ' + item.name + ' (' + item.qty + ' x ' + formatInr(item.unitPrice) + ') = ' + formatInr(item.rowTotal));
-      });
-      lines.push('------------------------');
-      lines.push('Subtotal: ' + formatInr(summary.subtotal));
-      if (summary.discountAmount > 0) lines.push('Discount: -' + formatInr(summary.discountAmount));
-      lines.push('*Grand Total: ' + formatInr(summary.grandTotal) + '*');
-      lines.push('Thank you for your business!');
-
-      const message = lines.join('\n');
-      const digits = (summary.customerWhatsApp || '').replace(/\D/g, '');
-      const waPhone = digits.length === 10 ? ('91' + digits) : digits;
-      const waUrl = waPhone
-        ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(message))
-        : ('https://wa.me/?text=' + encodeURIComponent(message));
-
-      showToast('Opening WhatsApp... You can also attach the downloaded PNG/PDF.');
-
-      // Anchor click works reliably across Android WebView & Browsers
-      const a = document.createElement('a');
-      a.href = waUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    // ==================== 5. COMPLETE BACKUP & RESTORE (.json) ====================
-    async function exportBackupJson() {
-      const payload = {
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        shopSettings: shopSettings,
-        products: products
-      };
-      const jsonStr = JSON.stringify(payload, null, 2);
-      const dateStamp = new Date().toISOString().slice(0, 10);
-      const filename = 'Shop_Backup_' + dateStamp + '.json';
-      const base64Json = utf8ToBase64(jsonStr);
-      await saveOrShareFileNativeOrBrowser(filename, base64Json, 'application/json', 'Save Shop Backup (.json)');
-    }
-
-    function handleRestoreFileSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed || !Array.isArray(parsed.products) || !parsed.shopSettings) {
-            showToast('Invalid backup JSON file.');
-            return;
-          }
-          const shopLabel = parsed.shopSettings.shopName || 'Unnamed Shop';
-          const ok = confirm('Restore backup for "' + shopLabel + '" with ' + parsed.products.length + ' products? Current data will be replaced.');
-          if (!ok) return;
-          shopSettings = Object.assign({ shopName: '', address: '', phone: '', logo: '' }, parsed.shopSettings);
-          products = parsed.products;
-          billItems = [];
-          persistSettings();
-          persistProducts();
-          applySettingsToUI();
-          renderInventory();
-          renderBillAndPreview();
-          showToast('Restored ' + products.length + ' products!');
-        } catch (err) {
-          showToast('Could not parse backup JSON.');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    loadData();
-  </script>
-</body>
-</html>
+        <label>Select Pricing Mode:</label>
+        <div class="mode-switch">
