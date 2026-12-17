@@ -10,7 +10,7 @@ body { margin: 0; padding: 0 0 50px 0; background: #f1f5f9; color: #0f172a; }
 .topbar { background: #1d4ed8; color: #fff; padding: 14px; text-align: center; }
 .topbar h1 { margin: 0; font-size: 1.2rem; }
 .tabs { display: flex; background: #fff; border-bottom: 2px solid #cbd5e1; position: sticky; top: 0; z-index: 50; }
-.tab-btn { flex: 1; padding: 13px 6px; border: none; background: none; font-weight: bold; font-size: 0.9rem; color: #64748b; border-bottom: 3px solid transparent; }
+.tab-btn { flex: 1; padding: 13px 6px; border: none; background: none; font-weight: bold; font-size: 0.9rem; color: #64748b; border-bottom: 3px solid transparent; cursor: pointer; }
 .tab-btn.active { color: #1d4ed8; border-bottom: 3px solid #1d4ed8; background: #eff6ff; }
 .container { max-width: 900px; margin: 14px auto; padding: 0 12px; }
 .section { display: none; }
@@ -34,10 +34,10 @@ input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-ra
 .calc-box strong { font-size: 1.05rem; color: #15803d; }
 .search-wrap { position: relative; margin-bottom: 12px; }
 .drop-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #1d4ed8; max-height: 220px; overflow-y: auto; z-index: 100; display: none; }
-.drop-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #f1f5f9; }
+.drop-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
 .drop-item img, .thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; }
 .mode-box { display: flex; background: #e2e8f0; padding: 4px; border-radius: 8px; margin-bottom: 12px; }
-.mode-box button { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: bold; background: transparent; color: #475569; }
+.mode-box button { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: bold; background: transparent; color: #475569; cursor: pointer; }
 .mode-box button.active { background: #fff; color: #1d4ed8; }
 .tbl-wrap { overflow-x: auto; margin-bottom: 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
@@ -75,7 +75,6 @@ th { background: #f8fafc; }
 
 <div class="container">
 
-  <!-- TAB 1: BILLING -->
   <div id="sec-billing" class="section active">
     <div class="card">
       <h2>Create Customer Bill / Price List</h2>
@@ -163,7 +162,6 @@ th { background: #f8fafc; }
     </div>
   </div>
 
-  <!-- TAB 2: PRODUCTS -->
   <div id="sec-products" class="section">
     <div class="card">
       <h2 id="form-title">Add New Product</h2>
@@ -188,4 +186,3 @@ th { background: #f8fafc; }
           <input type="number" id="p-rpct" placeholder="25" min="0" step="any">
         </div>
         <div class="col">
-          <label>Wholesale Profit (%)</label>
