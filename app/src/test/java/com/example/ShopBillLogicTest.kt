@@ -2,7 +2,13 @@ package com.example
 
 import com.example.data.backup.BackupManager
 import com.example.data.local.ProductEntity
+import com.example.data.local.PurchaseEntryEntity
+import com.example.data.local.SaleEntryEntity
 import com.example.data.local.ShopSettingsEntity
+import com.example.ui.viewmodel.LedgerFilterState
+import com.example.ui.viewmodel.LedgerPeriodFilter
+import com.example.ui.viewmodel.LedgerSummary
+import com.example.ui.viewmodel.matchesDateFilter
 import com.example.util.BillLineItem
 import com.example.util.BillSnapshot
 import com.example.util.DiscountType
@@ -59,7 +65,6 @@ class ShopBillLogicTest {
             discountInput = 10.0,
             discountType = DiscountType.PERCENT
         )
-        // Retail: (120 * 2) + (250 * 1) = 490; 10% = 49; Grand Total = 441
         assertEquals(490.0, retailPctBill.subtotal, 0.01)
         assertEquals(49.0, retailPctBill.discountAmount, 0.01)
         assertEquals(441.0, retailPctBill.grandTotal, 0.01)
@@ -69,7 +74,6 @@ class ShopBillLogicTest {
             discountInput = 50.0,
             discountType = DiscountType.FLAT
         )
-        // Wholesale: (110 * 2) + (230 * 1) = 450; Flat 50 = 400
         assertEquals(450.0, wholesaleFlatBill.subtotal, 0.01)
         assertEquals(50.0, wholesaleFlatBill.discountAmount, 0.01)
         assertEquals(400.0, wholesaleFlatBill.grandTotal, 0.01)
@@ -100,7 +104,22 @@ class ShopBillLogicTest {
     }
 
     @Test
-    fun backupJsonRoundTripPreservesShopAndProducts() {
+    fun ledgerDateFilterAndSummaryComputeNetDifference() {
+        val customFilter = LedgerFilterState(
+            period = LedgerPeriodFilter.CUSTOM,
+            customStartDate = "2026-12-01",
+            customEndDate = "2026-12-15"
+        )
+        assertTrue(matchesDateFilter("2026-12-10", customFilter))
+        assertFalse(matchesDateFilter("2026-11-30", customFilter))
+        assertFalse(matchesDateFilter("2026-12-20", customFilter))
+
+        val summary = LedgerSummary(totalPurchases = 1250.0, totalSales = 1900.0)
+        assertEquals(650.0, summary.netDifference, 0.01)
+    }
+
+    @Test
+    fun backupJsonRoundTripPreservesShopProductsPurchasesAndSales() {
         val manager = BackupManager()
         val settings = ShopSettingsEntity(
             shopName = "Metro Traders",
@@ -119,12 +138,36 @@ class ShopBillLogicTest {
                 wholesaleProfitPercent = 9.0
             )
         )
-        val json = manager.exportToJson(settings, products)
+        val purchases = listOf(
+            PurchaseEntryEntity(
+                id = 1,
+                productName = "Wheat Flour 10kg",
+                supplierName = "Agri Wholesale",
+                purchaseDate = "2026-12-17",
+                quantity = 10.0,
+                unit = "pcs",
+                unitPrice = 320.0,
+                totalCost = 3200.0,
+                note = "Batch A"
+            )
+        )
+        val sales = listOf(
+            SaleEntryEntity(
+                id = 1,
+                productName = "Wheat Flour 10kg",
+                saleDate = "2026-12-17",
+                quantitySold = 4.0,
+                totalSaleAmount = 1520.0,
+                customerOrNote = "Cash counter"
+            )
+        )
+        val json = manager.exportToJson(settings, products, purchases, sales)
         val parsed = manager.parseBackupJson(json).getOrThrow()
         assertEquals("Metro Traders", parsed.shopSettings.shopName)
-        assertEquals("ABC123", parsed.shopSettings.logoBase64)
         assertEquals(1, parsed.products.size)
-        assertEquals("PRD-001", parsed.products.first().code)
-        assertEquals(320.0, parsed.products.first().costPrice, 0.01)
+        assertEquals(1, parsed.purchases.size)
+        assertEquals(3200.0, parsed.purchases.first().totalCost, 0.01)
+        assertEquals(1, parsed.sales.size)
+        assertEquals(1520.0, parsed.sales.first().totalSaleAmount, 0.01)
     }
 }

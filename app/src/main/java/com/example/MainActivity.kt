@@ -17,9 +17,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.screens.BillingScreen
 import com.example.ui.screens.CustomerPreviewSheet
+import com.example.ui.screens.LedgerScreen
 import com.example.ui.screens.ProductsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.ShopBillTheme
@@ -71,6 +74,7 @@ private enum class AppTab(
 ) {
     BILLING("Billing", "Billing & Quotation", Icons.Filled.ReceiptLong, Icons.Outlined.ReceiptLong),
     PRODUCTS("Products", "Product List & Pricing", Icons.Filled.Inventory2, Icons.Outlined.Inventory2),
+    LEDGER("Buy & Sell", "Purchase & Sales Ledger", Icons.Filled.SwapHoriz, Icons.Outlined.SwapHoriz),
     SETTINGS("Settings", "Shop Settings & Backup", Icons.Filled.Settings, Icons.Outlined.Settings)
 }
 
@@ -102,10 +106,16 @@ fun ShopBillApp(viewModel: ShopBillViewModel = viewModel()) {
     val autocompleteMatches by viewModel.autocompleteMatches.collectAsStateWithLifecycle()
     val pendingRestoreBackup by viewModel.pendingRestoreBackup.collectAsStateWithLifecycle()
 
+    val ledgerFilter by viewModel.ledgerFilter.collectAsStateWithLifecycle()
+    val ledgerSummary by viewModel.ledgerSummary.collectAsStateWithLifecycle()
+    val filteredPurchases by viewModel.filteredPurchases.collectAsStateWithLifecycle()
+    val filteredSales by viewModel.filteredSales.collectAsStateWithLifecycle()
+    val productSuggestions by viewModel.productNameSuggestions.collectAsStateWithLifecycle()
+    val supplierSuggestions by viewModel.supplierSuggestions.collectAsStateWithLifecycle()
+
     var currentTab by remember { mutableStateOf(AppTab.BILLING) }
     var showCustomerPreview by remember { mutableStateOf(false) }
 
-    // Backup Export Launcher (SAF CreateDocument)
     val exportBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
@@ -127,7 +137,6 @@ fun ShopBillApp(viewModel: ShopBillViewModel = viewModel()) {
         }
     }
 
-    // Backup Restore Launcher (SAF OpenDocument)
     val restoreBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -269,7 +278,7 @@ fun ShopBillApp(viewModel: ShopBillViewModel = viewModel()) {
                                     contentDescription = tab.title
                                 )
                             },
-                            label = { Text(tab.title) },
+                            label = { Text(tab.title, maxLines = 1) },
                             modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}")
                         )
                     }
@@ -369,6 +378,58 @@ fun ShopBillApp(viewModel: ShopBillViewModel = viewModel()) {
                                         snackbarHostState.showSnackbar("Bulk profit percentages updated.")
                                     }
                                 }
+                            }
+                        )
+
+                        AppTab.LEDGER -> LedgerScreen(
+                            filterState = ledgerFilter,
+                            summary = ledgerSummary,
+                            purchases = filteredPurchases,
+                            sales = filteredSales,
+                            productSuggestions = productSuggestions,
+                            supplierSuggestions = supplierSuggestions,
+                            onSelectPeriod = viewModel::setLedgerPeriod,
+                            onSetCustomRange = viewModel::setLedgerCustomRange,
+                            onPurchaseSearchChange = viewModel::setPurchaseSearch,
+                            onSaleSearchChange = viewModel::setSaleSearch,
+                            onSavePurchase = { id, prod, sup, date, qty, unit, unitP, tot, note ->
+                                viewModel.savePurchase(
+                                    existingId = id,
+                                    productName = prod,
+                                    supplierName = sup,
+                                    purchaseDate = date,
+                                    quantity = qty,
+                                    unit = unit,
+                                    unitPrice = unitP,
+                                    totalCost = tot,
+                                    note = note
+                                ) {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar("Purchase entry saved.")
+                                    }
+                                }
+                            },
+                            onDeletePurchase = { id ->
+                                viewModel.deletePurchase(id)
+                                scope.launch { snackbarHostState.showSnackbar("Purchase entry deleted.") }
+                            },
+                            onSaveSale = { id, prod, date, qty, tot, custNote ->
+                                viewModel.saveSale(
+                                    existingId = id,
+                                    productName = prod,
+                                    saleDate = date,
+                                    quantitySold = qty,
+                                    totalSaleAmount = tot,
+                                    customerOrNote = custNote
+                                ) {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar("Sale entry saved.")
+                                    }
+                                }
+                            },
+                            onDeleteSale = { id ->
+                                viewModel.deleteSale(id)
+                                scope.launch { snackbarHostState.showSnackbar("Sale entry deleted.") }
                             }
                         )
 
