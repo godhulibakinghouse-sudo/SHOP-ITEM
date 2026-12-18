@@ -123,7 +123,7 @@ fun SettingsScreen(
                         tint = MaterialTheme.colorScheme.onTertiaryContainer,
                         modifier = Modifier.size(20.dp)
                     )
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "100% Offline & Auto-Saved",
                             style = MaterialTheme.typography.titleSmall,
@@ -134,6 +134,19 @@ fun SettingsScreen(
                             text = "All shop details and $productCount products are stored locally on your device.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f)
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.testTag("settings_version_badge")
+                    ) {
+                        Text(
+                            text = "v2.0",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }

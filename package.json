@@ -4,6 +4,7 @@
   "description": "Offline Shop Product Pricing, Retail/Wholesale Catalogue, and Billing/Quotation System wrapped with Capacitor for Android 5.0+.",
   "private": true,
   "scripts": {
+    "build": "node scripts/build-dist.mjs",
     "cap:init-android": "npx cap add android && node scripts/configure-android.mjs && npx cap sync android",
     "cap:sync": "npx cap copy android && node scripts/configure-android.mjs && npx cap sync android",
     "android:configure": "node scripts/configure-android.mjs"

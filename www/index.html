@@ -9,7 +9,7 @@
 html, body { width: 100%; overflow-x: hidden; }
 body {
   margin: 0;
-  padding: 0 0 calc(56px + env(safe-area-inset-bottom, 0px)) 0;
+  padding: 0 0 calc(84px + env(safe-area-inset-bottom, 0px)) 0;
   background: #f1f5f9;
   color: #0f172a;
 }
@@ -18,34 +18,61 @@ body {
   color: #fff;
   padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
   text-align: center;
-}
-.topbar h1 { margin: 0; font-size: 1.2rem; }
-.tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  background: #fff;
-  border-bottom: 2px solid #cbd5e1;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 40;
+}
+.topbar h1 { margin: 0; font-size: 1.15rem; }
+
+/* Fixed 4-tab Bottom Navigation Bar (always visible on narrow Android screens) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  display: flex;
+  background: #ffffff;
+  border-top: 2px solid #cbd5e1;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
 }
 .tab-btn {
-  flex: 1 0 auto;
-  min-width: 96px;
-  min-height: 48px;
-  padding: 12px 8px;
+  flex: 1 1 25%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 8px 4px;
   border: none;
   background: none;
   font-weight: bold;
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   color: #64748b;
-  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+}
+.tab-btn .tab-ico {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.tab-btn .tab-lbl {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.tab-btn.active { color: #1d4ed8; border-bottom: 3px solid #1d4ed8; background: #eff6ff; }
+.tab-btn.active {
+  color: #1d4ed8;
+  border-top: 3px solid #1d4ed8;
+  background: #eff6ff;
+}
+
 .container { width: 100%; max-width: 960px; margin: 14px auto; padding: 0 12px; }
 .section { display: none; }
 .section.active { display: block; }
@@ -205,6 +232,17 @@ th { background: #f8fafc; }
 }
 .entry-actions button { flex: 1; }
 
+.version-badge {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: bold;
+}
+
 @media (min-width: 640px) {
   .mobile-cards { display: none; }
   .desktop-table { display: block; }
@@ -215,7 +253,7 @@ th { background: #f8fafc; }
 
 .toast-msg {
   position: fixed;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: #0f172a;
@@ -232,6 +270,7 @@ th { background: #f8fafc; }
 
 @media print {
   body * { visibility: hidden; }
+  .bottom-nav, .topbar { display: none !important; }
   #inv-box, #inv-box * { visibility: visible; }
   #inv-box { position: absolute; left: 0; top: 0; width: 100%; border: none; }
 }
@@ -240,13 +279,6 @@ th { background: #f8fafc; }
 <body>
 
 <div class="topbar"><h1 id="hdr-title">Shop Pricing &amp; Billing Manager</h1></div>
-
-<div class="tabs" role="tablist">
-  <button type="button" class="tab-btn active" id="btn-tab-billing">1. Billing / Quote</button>
-  <button type="button" class="tab-btn" id="btn-tab-products">2. Products &amp; Rates</button>
-  <button type="button" class="tab-btn" id="btn-tab-ledger">3. Buy &amp; Sell</button>
-  <button type="button" class="tab-btn" id="btn-tab-settings">4. Shop &amp; Backup</button>
-</div>
 
 <div class="container">
 
@@ -429,11 +461,10 @@ th { background: #f8fafc; }
     </div>
   </div>
 
-  <!-- ==================== 3. PURCHASE & SALES LEDGER (BUY & SELL) ==================== -->
+  <!-- ==================== 3. PURCHASE & SALES BOOK (BUY & SELL) ==================== -->
   <div id="sec-ledger" class="section">
-    <!-- Period Filter & Profit Summary -->
     <div class="card">
-      <h2>Purchase &amp; Sales Summary</h2>
+      <h2>Purchase &amp; Sales Book Summary</h2>
       <div class="period-pills">
         <button type="button" class="pill-btn" data-period="today">Today</button>
         <button type="button" class="pill-btn active" data-period="month">This Month</button>
@@ -473,7 +504,6 @@ th { background: #f8fafc; }
       </div>
     </div>
 
-    <!-- PURCHASE ENTRY & HISTORY -->
     <div id="ledger-purchases-pane">
       <div class="card">
         <h2 id="pur-form-title">Add Purchase Entry</h2>
@@ -580,7 +610,6 @@ th { background: #f8fafc; }
       </div>
     </div>
 
-    <!-- SALES ENTRY & HISTORY -->
     <div id="ledger-sales-pane" style="display:none;">
       <div class="card">
         <h2 id="sale-form-title">Record Sale Amount</h2>
@@ -670,7 +699,10 @@ th { background: #f8fafc; }
   <!-- ==================== 4. SHOP SETTINGS & BACKUP ==================== -->
   <div id="sec-settings" class="section">
     <div class="card">
-      <h2>Shop Branding &amp; Header</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid #e2e8f0; padding-bottom:8px; margin-bottom:12px;">
+        <h2 style="margin:0; border:none; padding:0;">Shop Branding &amp; Header</h2>
+        <span id="app-version-badge" class="version-badge">v2.0</span>
+      </div>
       <div class="row" style="align-items:center;">
         <div class="col">
           <label for="s-logo">Shop Logo (auto-compressed via Canvas)</label>
@@ -714,10 +746,33 @@ th { background: #f8fafc; }
           <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;">
         </div>
       </div>
+      <div style="margin-top:12px; font-size:0.8rem; color:#64748b; text-align:center;">
+        Shop Pricing &amp; Billing Manager &bull; Build <strong>v2.0</strong> (Offline WebView Ready)
+      </div>
     </div>
   </div>
 
 </div>
+
+<!-- Fixed 4-Tab Bottom Navigation -->
+<nav class="bottom-nav" role="tablist" aria-label="Main Navigation">
+  <button type="button" class="tab-btn active" id="btn-tab-billing">
+    <span class="tab-ico">&#129534;</span>
+    <span class="tab-lbl">Billing</span>
+  </button>
+  <button type="button" class="tab-btn" id="btn-tab-products">
+    <span class="tab-ico">&#128230;</span>
+    <span class="tab-lbl">Products</span>
+  </button>
+  <button type="button" class="tab-btn" id="btn-tab-ledger">
+    <span class="tab-ico">&#128218;</span>
+    <span class="tab-lbl">Buy &amp; Sell</span>
+  </button>
+  <button type="button" class="tab-btn" id="btn-tab-settings">
+    <span class="tab-ico">&#9881;&#65039;</span>
+    <span class="tab-lbl">Settings</span>
+  </button>
+</nav>
 
 <!-- Bulk Update Profit Modal -->
 <div id="bulk-modal" class="modal">
@@ -741,13 +796,32 @@ th { background: #f8fafc; }
 (function() {
   'use strict';
 
+  // ==================== DISABLE STALE SERVICE WORKERS / CACHES ====================
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+        }
+      }).catch(function() {});
+    }
+    if (window.caches && window.caches.keys) {
+      window.caches.keys().then(function(names) {
+        for (var i = 0; i < names.length; i++) {
+          window.caches.delete(names[i]);
+        }
+      }).catch(function() {});
+    }
+  } catch (e) {}
+
   // ==================== SAFE PERSISTENCE LAYER ====================
   var memoryStore = {};
   var KEYS = {
     settings: 'shop_settings',
     products: 'shop_products',
     purchases: 'shop_purchases_v1',
-    sales: 'shop_sales_v1'
+    sales: 'shop_sales_v1',
+    billDraft: 'shop_bill_draft_v1'
   };
 
   function safeGetItem(key) {
@@ -822,7 +896,7 @@ th { background: #f8fafc; }
   var products = [];
   var purchases = [];
   var sales = [];
-  var billItems = []; // [{ id, qty }]
+  var billItems = [];
   var priceMode = 'retail';
   var tempProdImg = '';
   var ledgerPeriod = 'month';
@@ -847,12 +921,34 @@ th { background: #f8fafc; }
 
     sales = parseJsonSafe(safeGetItem(KEYS.sales), []);
     if (!Array.isArray(sales)) sales = [];
+
+    var draft = parseJsonSafe(safeGetItem(KEYS.billDraft), null);
+    if (draft) {
+      if (Array.isArray(draft.billItems)) billItems = draft.billItems;
+      if (draft.priceMode === 'wholesale' || draft.priceMode === 'retail') priceMode = draft.priceMode;
+      if (draft.custName !== undefined) document.getElementById('cust-name').value = draft.custName;
+      if (draft.custPhone !== undefined) document.getElementById('cust-phone').value = draft.custPhone;
+      if (draft.discType === 'flat' || draft.discType === 'percent') document.getElementById('disc-type').value = draft.discType;
+      if (draft.discVal !== undefined) document.getElementById('disc-val').value = draft.discVal;
+      document.getElementById('btn-retail').classList.toggle('active', priceMode === 'retail');
+      document.getElementById('btn-wholesale').classList.toggle('active', priceMode === 'wholesale');
+    }
   }
 
   function saveSettingsStore() { safeSetItem(KEYS.settings, JSON.stringify(shopSettings)); }
   function saveProductsStore() { safeSetItem(KEYS.products, JSON.stringify(products)); }
   function savePurchasesStore() { safeSetItem(KEYS.purchases, JSON.stringify(purchases)); }
   function saveSalesStore() { safeSetItem(KEYS.sales, JSON.stringify(sales)); }
+  function saveBillDraftStore() {
+    safeSetItem(KEYS.billDraft, JSON.stringify({
+      billItems: billItems,
+      priceMode: priceMode,
+      custName: document.getElementById('cust-name').value,
+      custPhone: document.getElementById('cust-phone').value,
+      discType: document.getElementById('disc-type').value,
+      discVal: document.getElementById('disc-val').value
+    }));
+  }
 
   // ==================== NAVIGATION ====================
   var TAB_IDS = ['billing', 'products', 'ledger', 'settings'];
@@ -865,6 +961,7 @@ th { background: #f8fafc; }
     if (name === 'billing') renderBill();
     if (name === 'products') renderProducts();
     if (name === 'ledger') renderLedger();
+    window.scrollTo(0, 0);
   }
 
   for (var ti = 0; ti < TAB_IDS.length; ti++) {
@@ -1100,6 +1197,7 @@ th { background: #f8fafc; }
     products = products.filter(function(p) { return p.id !== id; });
     billItems = billItems.filter(function(b) { return b.id !== id; });
     saveProductsStore();
+    saveBillDraftStore();
     renderProducts();
     renderBill();
     refreshLedgerSuggestions();
@@ -1197,6 +1295,7 @@ th { background: #f8fafc; }
     priceMode = 'retail';
     this.classList.add('active');
     document.getElementById('btn-wholesale').classList.remove('active');
+    saveBillDraftStore();
     handleBillSearch();
     renderBill();
   });
@@ -1205,14 +1304,15 @@ th { background: #f8fafc; }
     priceMode = 'wholesale';
     this.classList.add('active');
     document.getElementById('btn-retail').classList.remove('active');
+    saveBillDraftStore();
     handleBillSearch();
     renderBill();
   });
 
-  document.getElementById('cust-name').addEventListener('input', renderBill);
-  document.getElementById('cust-phone').addEventListener('input', renderBill);
-  document.getElementById('disc-type').addEventListener('change', renderBill);
-  document.getElementById('disc-val').addEventListener('input', renderBill);
+  document.getElementById('cust-name').addEventListener('input', function() { saveBillDraftStore(); renderBill(); });
+  document.getElementById('cust-phone').addEventListener('input', function() { saveBillDraftStore(); renderBill(); });
+  document.getElementById('disc-type').addEventListener('change', function() { saveBillDraftStore(); renderBill(); });
+  document.getElementById('disc-val').addEventListener('input', function() { saveBillDraftStore(); renderBill(); });
 
   function handleBillSearch() {
     var q = (document.getElementById('bill-search').value || '').trim().toLowerCase();
@@ -1268,6 +1368,7 @@ th { background: #f8fafc; }
     if (!found) billItems.push({ id: id, qty: 1 });
     document.getElementById('bill-search').value = '';
     document.getElementById('drop-list').style.display = 'none';
+    saveBillDraftStore();
     renderBill();
   };
 
@@ -1280,11 +1381,13 @@ th { background: #f8fafc; }
         if (billItems[i].id === id) { billItems[i].qty = q; break; }
       }
     }
+    saveBillDraftStore();
     renderBill();
   };
 
   window.removeBillRow = function(id) {
     billItems = billItems.filter(function(x) { return x.id !== id; });
+    saveBillDraftStore();
     renderBill();
   };
 
@@ -1293,6 +1396,7 @@ th { background: #f8fafc; }
     document.getElementById('cust-name').value = '';
     document.getElementById('cust-phone').value = '+91';
     document.getElementById('disc-val').value = '0';
+    saveBillDraftStore();
     renderBill();
   });
 
@@ -1416,19 +1520,30 @@ th { background: #f8fafc; }
   }
 
   function browserDownloadBase64(filename, base64Data, mimeType) {
-    var bin = atob(base64Data);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var blob = new Blob([bytes], { type: mimeType });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
-    showToast('Downloaded ' + filename);
+    try {
+      var bin = atob(base64Data);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var blob = new Blob([bytes], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      showToast('Downloaded ' + filename);
+    } catch (e) {
+      var dataUri = 'data:' + mimeType + ';base64,' + base64Data;
+      var link = document.createElement('a');
+      link.href = dataUri;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Saved ' + filename);
+    }
   }
 
   function loadImgPromise(src) {
@@ -1561,7 +1676,7 @@ th { background: #f8fafc; }
     document.body.removeChild(a);
   });
 
-  // ==================== 4. PURCHASE & SALES LEDGER (BUY & SELL) ====================
+  // ==================== 4. PURCHASE & SALES BOOK (BUY & SELL) ====================
   function initLedgerDefaults() {
     var today = getTodayIso();
     document.getElementById('pur-date').value = today;
@@ -1602,11 +1717,8 @@ th { background: #f8fafc; }
     var prodList = Object.keys(prodNamesMap).sort();
     var supList = Object.keys(supNamesMap).sort();
 
-    var dlProd = document.getElementById('pur-product-list');
-    dlProd.innerHTML = prodList.map(function(n) { return '<option value="' + escHtml(n) + '">'; }).join('');
-
-    var dlSup = document.getElementById('pur-supplier-list');
-    dlSup.innerHTML = supList.map(function(n) { return '<option value="' + escHtml(n) + '">'; }).join('');
+    document.getElementById('pur-product-list').innerHTML = prodList.map(function(n) { return '<option value="' + escHtml(n) + '">'; }).join('');
+    document.getElementById('pur-supplier-list').innerHTML = supList.map(function(n) { return '<option value="' + escHtml(n) + '">'; }).join('');
 
     var selSale = document.getElementById('sale-product-select');
     var curSel = selSale.value;
@@ -1638,7 +1750,6 @@ th { background: #f8fafc; }
 
   document.getElementById('pur-product').addEventListener('input', refreshLedgerSuggestions);
 
-  // Bidirectional calculation for Purchase Qty / Unit Price / Total Cost
   function recalcPurchaseFromUnit() {
     var q = parseFloat(document.getElementById('pur-qty').value);
     var u = parseFloat(document.getElementById('pur-unit-price').value);
@@ -1749,7 +1860,6 @@ th { background: #f8fafc; }
     showToast('Purchase entry deleted.');
   };
 
-  // Sales Form
   document.getElementById('sale-product-select').addEventListener('change', function() {
     if (this.value && this.value !== '__custom__') {
       document.getElementById('sale-product-name').value = this.value;
@@ -1832,7 +1942,6 @@ th { background: #f8fafc; }
     showToast('Sale entry deleted.');
   };
 
-  // Period Buttons & Subtabs
   var periodBtns = document.querySelectorAll('.pill-btn[data-period]');
   for (var pi = 0; pi < periodBtns.length; pi++) {
     periodBtns[pi].addEventListener('click', function() {
@@ -1873,7 +1982,6 @@ th { background: #f8fafc; }
   function renderLedger() {
     refreshLedgerSuggestions();
 
-    // Summary Totals for Selected Period
     var totPur = 0;
     var totSale = 0;
     var i;
@@ -1895,7 +2003,6 @@ th { background: #f8fafc; }
     netCard.classList.remove('net-pos', 'net-neg');
     netCard.classList.add(net >= 0 ? 'net-pos' : 'net-neg');
 
-    // Filtered Purchase History
     var pq = (document.getElementById('pur-filter-text').value || '').trim().toLowerCase();
     var pFrom = document.getElementById('pur-filter-from').value;
     var pTo = document.getElementById('pur-filter-to').value;
@@ -1944,7 +2051,6 @@ th { background: #f8fafc; }
     document.getElementById('pur-history-cards').innerHTML = pCards;
     document.getElementById('pur-history-tbody').innerHTML = pRows;
 
-    // Filtered Sales History
     var sq = (document.getElementById('sale-filter-text').value || '').trim().toLowerCase();
     var sFrom = document.getElementById('sale-filter-from').value;
     var sTo = document.getElementById('sale-filter-to').value;
@@ -2034,6 +2140,7 @@ th { background: #f8fafc; }
         saveProductsStore();
         savePurchasesStore();
         saveSalesStore();
+        saveBillDraftStore();
         renderShopSettings();
         renderProducts();
         renderBill();
